@@ -129,6 +129,26 @@ Local/remote evidence → dataStore → S7 envelope   │
 
 dataStore is a semantic evidence adapter, not a second MemoryCore or Planner. Native activity does not require a dataStore round trip. External evidence retains its mode and source authority.
 
+### Planned declarative preference context
+
+Lightweight personalization reuses the declarative-evidence lane rather than adding a preference-learning subsystem:
+
+```text
+Host feedback / S7 trajectory envelope
+  → source-specific mapper → FactCandidate
+  → S6 controlled ingestion + existing ν-gate
+  → ordinary facts + J/≺
+  → bounded live read through planner_context
+```
+
+Only explicit durable preferences and explicitly confirmed inference may become eligible `status="in"` facts. Unconfirmed candidates and `out`, `archived`, `contested`, superseded, unrelated, or out-of-scope facts are excluded. Observation requires opt-in, namespace isolation, inspection, correction, disablement, retention, and erasure. Agent output/actions cannot confirm themselves, and influenced feedback cannot independently strengthen the same preference.
+
+Preference selection uses validated `subtasks.context.namespace`; missing or ambiguous namespace produces an empty projection. Only allowlisted structured fields are injected. Raw host/S7 payloads, secrets, arbitrary personal profiles, and cross-namespace content remain outside Planner context.
+
+Mandate, explicit project/safety rules, and Decision Gate remain non-overridable. Preferences cannot create Options/Models, change budgets/effects/mandates, authorize execution, modify `AGENTS.md`, add tools or decision types, or suppress a required decision. The preference-context hash binds the exact injected fact/version references and policy/namespace inputs to Planner audit; stale context blocks before decision/execution side effects. It does not claim complete Planner-state reproducibility.
+
+This is a planned Stage A capability, not a current feature. No preference relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, or S8 held-out Skill evaluation is introduced.
+
 ## Security and privacy invariants
 
 - Isolate test storage and Markdown roots from production.

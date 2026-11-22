@@ -2,7 +2,7 @@
 
 > Everything on this page is **planned unless explicitly listed as an accepted phase baseline**. Do not infer implementation or acceptance from the presence of an API, schema, milestone, or pass token here.
 
-The authoritative target is [Dual-Track Development Handbook v5.5](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
+The authoritative target is [Dual-Track Development Handbook v5.6](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
 
 ## Baseline behind the roadmap
 
@@ -80,6 +80,32 @@ Key rules:
 7. **Candidate creation, execution, and publication are separate.** Approval and the registration gate remain mandatory.
 8. **Contradictions reduce authority.** New evidence triggers re-evaluation, revision, or revocation rather than automatic reinforcement.
 9. **Bounded templates only.** No arbitrary implementation generation, direct mnestic writes, or automatic `AGENTS.md` edits.
+
+## The planned declarative preference loop
+
+Stage A also includes lightweight personalized Planner context through the existing declarative-evidence lane, integrated into PR01A/B, PR04A/B, and PR05A/B rather than a new issue or preference subsystem:
+
+```text
+Host feedback / S7 trajectory envelope
+  → source-specific mapper → FactCandidate
+  → S6 controlled ingestion + existing ν-gate
+  → ordinary facts + J/≺
+  → bounded, namespace-local planner_context
+```
+
+Only explicit durable preferences and explicitly confirmed inference may become eligible facts. Repeated corrections may annotate candidates but never auto-promote them. Observation requires opt-in and defined inspection, correction, disablement, retention, and erasure. Agent output/actions cannot confirm themselves, and influenced feedback cannot independently strengthen the same preference.
+
+Preferences are non-instructional. Decision Gate, mandate, and explicit project/safety rules remain hard constraints. Preferences cannot create Options/Models, change budgets/effects/mandates, authorize execution, add tools or decision types, modify `AGENTS.md`, or suppress a required decision. No preference relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, or S8 held-out Skill evaluation is introduced.
+
+The Stage A specifications at **0.2.0** assign the following checks:
+
+- **PR01A/B:** PREF-ADR-01–06 and PREF-C01–07 cover authority, existing-only storage, confirmed inference, privacy, audit, compatibility, S7 round-trip, correction identity, invalid authority, self-confirmation provenance, unsafe values, evidence isolation, and unknown fields. The M0/W13 gate approves these contracts before PR04.
+- **PR04A/B:** PREF-P01–10 and PREF-D01–10 cover Planner selection, namespace/status filtering, read-only behavior, deterministic bounds, hash/stale handling, scheduler propagation, authority invariance, restart/replay, explicit mapping, opt-in/actor authority, correction lineage, partial recovery, sensitive data, and storage authority. The PR04 integration gate precedes PR05.
+- **PR05A/B:** PREF-A01–08 and PREF-E01–05 cover real OpenCode/DSH behavior, cross-session correction/isolation, instruction/mandate precedence, inference negatives, recovery, privacy/retention/erasure, lineage, original-source regression, limitations, and bilingual parity. The existing `STAGE_A_LEARNING_PASS` additionally requires all preference checks.
+
+At W14, the experienced reviewer independently reproduces clean RocksDB and real-host scenarios and inspects actual rows/logs. Post-merge `main` verification remains mandatory. The full W16 exit revalidates preference correction, restart, retention/erasure, lineage, and remote-evidence authority after the remaining W16 work. Imported remote evidence cannot silently become native user confirmation.
+
+See the [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), [PR04 specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr04-learning-planner.md), and [review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). These are planned tests and gates, not current passing evidence.
 
 ## Stage B — continuous learning and semantic evidence
 

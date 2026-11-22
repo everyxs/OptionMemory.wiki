@@ -198,11 +198,11 @@ If anything remains unimplemented or unverified, record it as a limitation or fo
 
 ### Line 1 — lifecycle, Learning Planner, and runtime
 
-Owns the lifecycle ADR and procedural candidate storage/migration, registration and execution, release/revoke behavior, Learning Planner, Model transition/evaluation, runtime recovery, and associated acceptance.
+Owns the lifecycle ADR and procedural candidate storage/migration, registration and execution, release/revoke behavior, Learning Planner, Model transition/evaluation, runtime recovery, and associated acceptance. For declarative preferences, Line 1 also owns authority/privacy/audit ADR decisions, bounded Planner context, fact/version hash binding, scheduler propagation, PREF-P tests, and PREF-A runtime/real-host evidence.
 
 ### Line 2 — dataStore, evidence semantics, and recall/lineage
 
-Owns evidence contracts, connectors and semantic mappers, controlled evidence ingestion, recall/projection annotations, source/revision lineage, held-out packages, and evidence/regression documentation.
+Owns evidence contracts, connectors and semantic mappers, controlled evidence ingestion, recall/projection annotations, source/revision lineage, held-out packages, and evidence/regression documentation. For declarative preferences, Line 2 also owns the S7 feedback payload, FactCandidate mapping, S6 validation, live fact query, revision/reconciliation, PREF-C/PREF-D tests, and PREF-E evidence/documentation.
 
 Follow the exact [file ownership and shared-file merge order](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md). Do not create an unowned parallel abstraction instead of using the owning line's contract.
 
@@ -279,17 +279,26 @@ The following are implementation targets, **not currently available pass evidenc
 - `scripts/stage_a_lifecycle_acceptance.ts` → `STAGE_A_LIFECYCLE_PASS`
 - `scripts/stage_a_learning_acceptance.ts` → `STAGE_A_LEARNING_PASS`
 
-Their requirements cover migration/rollback, the governed lifecycle, passive learning without forced seeds, complete bundles, Model transitions, independent held-out evaluation, source authority, recovery, and existing bilingual/memory regression.
+Their requirements cover migration/rollback, the governed lifecycle, passive learning without forced seeds, complete bundles, Model transitions, independent held-out evaluation, source authority, recovery, and existing bilingual/memory regression. Spec 0.2.0 adds declarative-preference context, namespace/privacy, correction/revision, audit-hash binding, restart/replay, real OpenCode/DSH behavior, lineage, and bilingual documentation checks to the existing learning acceptance script and pass token.
 
-Do not print a pass token or write a successful result file until every assertion has passed. Do not claim the full W16 Stage A exit from the W13–W14 sprint alone.
+The preference scenarios are **PREF-C01–07** for contracts, **PREF-P01–10** for Planner/runtime, **PREF-D01–10** for evidence/revision, **PREF-A01–08** for end-to-end/real-host acceptance, and **PREF-E01–05** for evidence/documentation. Record actual preference fact, revision, Planner event, and context-hash IDs. Preference evidence does not enter held-out Skill evaluation.
 
-See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md).
+Preference work has four additional review gates:
+
+1. **M0/W13:** domain owner approves the required Stage A scope; experienced reviewer approves authority, privacy/retention, public Planner hash, and cross-line contracts, then independently runs PR01 and baseline tests.
+2. **PR04 integration:** both lines provide independent self-test packages; PREF-P/PREF-D and the full suite pass on isolated Mem/RocksDB, including an explicit-feedback → fact → context → hash-bound decision → correction vertical slice.
+3. **W14:** the experienced reviewer independently reproduces clean RocksDB and real OpenCode/DSH scenarios, inspects actual rows/logs, and verifies zero cross-namespace leaks, unauthorized effects, sensitive injections, or unconfirmed-preference injections.
+4. **Post-merge/W16:** rerun build/tests and both acceptance scripts on `main`; revalidate preference correction, restart, retention/erasure, lineage, and remote-source authority at the full Stage A exit.
+
+A red or unclassified test blocks the next tier and merge. Contract changes return to the specification-change gate. Do not print a pass token or write a successful result file until every assertion has passed. Do not claim the full W16 Stage A exit from the W13–W14 sprint alone.
+
+See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md) and the [complete review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md).
 
 ## Documentation precedence
 
 When planning documents disagree, the current handbook defines this order:
 
-1. Dual-track handbook v5.5 for staging, ownership, learning/evidence contracts, gates, and schedule.
+1. Dual-track handbook v5.6 for staging, ownership, learning/evidence contracts, gates, and schedule.
 2. Full domain roadmap for domain goals, phase baselines, and dataStore requirements.
 3. Acceptance documents and phase baselines for historical evidence.
 4. README for installation and everyday operation.
