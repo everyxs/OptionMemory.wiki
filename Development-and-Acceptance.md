@@ -22,6 +22,178 @@ For the first sprint, see the onboarding explanations in [#1 PR01A](https://gith
 
 Do not copy a roadmap entry into an issue and treat it as already implemented. Issue closure requires merged code and verification, not generated prose.
 
+## GitHub workflow for new developers
+
+### The basic objects
+
+| Object | What it means here |
+|---|---|
+| **Issue** | A work request with scope, owner, dependencies, specification links, and completion criteria. Example: #1 PR01A. |
+| **Project** | A board showing live status across issues. It does not replace the specifications or prove acceptance. |
+| **Branch** | Your isolated line of development. Do not implement directly on `main`. |
+| **Pull request (PR)** | A request to merge a branch, containing code/spec changes and actual test evidence for the experienced reviewer. |
+| **Merge** | Inclusion into `main` by the authorized reviewer. An open or approved PR is not merged functionality. |
+
+**PR01A, PR01B, and similar names are work-package identifiers, not GitHub PR numbers.** GitHub assigns a separate pull-request number when you open the PR.
+
+The normal flow is:
+
+```text
+Ready issue
+→ In progress branch
+→ Author self-test
+→ PR in experienced review
+→ changes requested + another self-test iteration, if needed
+→ reviewer approval and merge
+→ post-merge main verification
+→ Project Done and issue closed
+```
+
+### 1. Get access and prepare the repository
+
+Ask the maintainer for repository and Project access. Repository write access and Project access are separate. Do not share access tokens with another developer.
+
+Clone the repository, or update an existing clean checkout:
+
+```bash
+git clone https://github.com/everyxs/OptionMemory.git
+cd OptionMemory
+git switch main
+git pull --ff-only origin main
+```
+
+Follow [[Getting started|Getting-Started]] for dependencies and initial verification. If you do not have repository write access, ask the maintainer how to proceed rather than bypassing the team workflow.
+
+### 2. Choose and understand an issue
+
+Open the issue from the [issue list](https://github.com/everyxs/OptionMemory/issues) or the [Delivery Project](https://github.com/users/everyxs/projects/2).
+
+Before starting:
+
+- Confirm that it is **Ready**, not Blocked.
+- Confirm the Line 1/Line 2 label matches your responsibility and that you are assigned or have asked the maintainer to assign you.
+- Read the objective, deliverables, exclusions, dependencies, and comments.
+- Follow every specification and test-plan link in the issue. Check the recorded spec version.
+- Check the [file ownership map](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), including shared-file boundaries.
+- Resolve any “specification clarification required” note with the experienced reviewer before editing an ambiguous contract or shared test file.
+
+Dependency checkboxes in issue bodies are coordination aids, not automatic enforcement. Verify that the linked prerequisite issues are actually merged and accepted before starting dependent work.
+
+Move the Project card from **Ready** to **In progress**. In this setup, Project status is maintained explicitly; opening a branch or PR does not automatically move the card.
+
+### 3. Create a focused branch
+
+Start from a clean checkout. Run `git status` first and deal with any existing work intentionally before changing branches.
+
+```bash
+git status
+git switch main
+git pull --ff-only origin main
+git switch -c pr01a-lifecycle-foundation
+```
+
+The branch name is an example; use a short name tied to the work package. Keep the branch within the issue scope and ownership boundaries. Do not commit directly to `main`, rewrite shared history, or force-push.
+
+### 4. Implement and self-test
+
+Follow the issue's specification and the iteration loop below. Write focused tests before implementation where behavior is known, record expected failures, and refine the specification through its Change Log when evidence reveals an ambiguity.
+
+Run focused tests before the full suite, and record exact commands and results:
+
+```bash
+pnpm build
+pnpm test
+```
+
+Also run the issue's required isolated integration, migration, acceptance, and real-host scenarios. A build or unit-test result does not replace those requirements.
+
+Review your own changes before committing:
+
+```bash
+git status
+git diff
+```
+
+Stage only intended source, specification, test, and documentation files; do not include local databases, logs, backups, secrets, or unrelated generated files. Replace the example paths below with your actual files and write a commit message that names the specific change.
+
+```bash
+git add -- path/to/first-intended-file path/to/second-intended-file
+git commit -m "feat: add the scoped candidate contracts"
+```
+
+Move the Project card to **Author self-test** while completing the evidence package. Keep it there until every required author check has an actual result and every failure has been classified.
+
+### 5. Push and open a pull request
+
+Push your branch:
+
+```bash
+git push -u origin pr01a-lifecycle-foundation
+```
+
+On GitHub, choose **Compare & pull request**. Confirm that the base is `main` and the compare branch is your branch. Fill in the PR description with:
+
+```text
+Refs #<issue-number>
+
+Spec version: <version actually implemented>
+
+Summary:
+<what changed and why>
+
+Scope and ownership:
+<owned files/contracts and explicit exclusions>
+
+Author self-tests:
+<exact commands, actual results, and test counts>
+
+Acceptance evidence:
+<isolated environment, row/event/evidence IDs, and real-host links where required>
+
+Specification iterations:
+<Change Log, failure classifications, and changed expectations—or none>
+
+Limitations and non-goals:
+<what remains unimplemented or unverified>
+
+Reviewer focus:
+<contracts, risks, or scenarios requiring particular attention>
+```
+
+Prefer **`Refs #N`** rather than `Closes #N` for this workflow. `Closes` can automatically close an issue when the PR merges, before the required post-merge `main` verification is recorded. The reviewer/maintainer closes the issue after all completion criteria are satisfied.
+
+Open the PR only with a complete author self-test package. Move the Project card to **In review** and request the experienced reviewer. Do not assign the other line's developer as a cross-reviewer.
+
+### 6. Respond to review without losing the evidence trail
+
+The experienced reviewer may approve or select **Request changes**. They independently reproduce required checks; generated prose and green claims without evidence are insufficient.
+
+If changes are requested:
+
+1. Move the card to **Changes requested**.
+2. Discuss the contract before making a disputed semantic change.
+3. Commit fixes to the same branch and push again; do not open a replacement PR just to hide history.
+4. Update the specification and Change Log if the approved understanding changed.
+5. Rerun focused tests and all affected required acceptance, recording new evidence.
+6. Move through **Author self-test** back to **In review**, then request another review.
+
+Respond to comments with the commit and evidence that address them, not merely “fixed.” Do not weaken a test or governance gate to preserve the schedule. Never approve or merge your own PR.
+
+### 7. Merge, close, and continue
+
+Only the authorized experienced reviewer merges eligible PRs. After merge, the reviewer reruns and records the required `main` build/tests. The issue can then be closed and the Project card moved to **Done**.
+
+After the merge is confirmed, update your local `main`:
+
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+A merged PR does not automatically prove the next dependent package is ready. The reviewer/maintainer confirms dependency completion, updates dependency records, and moves eligible cards from **Blocked** to **Ready**.
+
+If anything remains unimplemented or unverified, record it as a limitation or follow-up rather than silently expanding the issue's completion claim.
+
 ## Ownership
 
 ### Line 1 — lifecycle, Learning Planner, and runtime
