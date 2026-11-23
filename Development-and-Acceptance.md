@@ -194,6 +194,14 @@ A merged PR does not automatically prove the next dependent package is ready. Th
 
 If anything remains unimplemented or unverified, record it as a limitation or follow-up rather than silently expanding the issue's completion claim.
 
+## Small-team repository controls
+
+OptionMemory remains a personal repository with three collaborators; an organization migration and formal teams are unnecessary. Give the two implementation developers Write access and the maintainer or third developer acting as experienced reviewer only the additional Maintain access their duties require. `CODEOWNERS` is optional and is not required for this setup.
+
+`main` requires pull requests and the `build-and-test` CI check, together with up-to-date branches, resolved review conversations, and force-push/deletion blocks. While `everyxs` is the only collaborator, no independent approval is required because that would block the sole maintainer. When all three collaborators are active, require one independent approval for implementation PRs and retain the no-author-self-merge rule. Do not require two approvals or introduce organization-specific review machinery.
+
+See the repository [CONTRIBUTING.md](https://github.com/everyxs/OptionMemory/blob/main/CONTRIBUTING.md) for setup, CI, evidence, and documentation requirements.
+
 ## Ownership
 
 ### Line 1 — lifecycle, Learning Planner, and runtime
