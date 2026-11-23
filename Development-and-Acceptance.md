@@ -1,6 +1,6 @@
 # Development and acceptance
 
-This page explains how to contribute without confusing implementation, specification iteration, and acceptance. For the canonical day-to-day lifecycle, Project status model, Definition of Done, and review cadence, use [CONTRIBUTING.md — Project workflow](https://github.com/everyxs/OptionMemory/blob/main/CONTRIBUTING.md#project-workflow).
+This page explains how to contribute without confusing implementation, specification iteration, and acceptance. For the canonical day-to-day lifecycle, Project status model, Definition of Done, and review cadence, use [CONTRIBUTING.md — Project workflow (plain text)](https://raw.githubusercontent.com/everyxs/OptionMemory/main/CONTRIBUTING.md).
 
 ## Start with the current repository
 
