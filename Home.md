@@ -20,7 +20,7 @@ OptionMemory is a memory and execution-governance system built on **mnestic + Ro
 | Hosts | OpenCode and DSH |
 | Current host tools | 13: seven memory-governance + three Bridge + three Planner |
 | Phase 4 | Closed and Repo-accepted on 2026-11-19 |
-| Latest documented regression | 37 test files, 135/135 tests passing |
+| Latest documented regression | 38 test files, 137/137 tests passing |
 | Next stage | Stage A: unified observation-driven learning + governed memory product |
 
 These are documented baselines, not a claim that the wiki author reran the suite. See [Phase 4 acceptance](https://github.com/everyxs/OptionMemory/blob/main/docs/phase4-acceptance.md) and the [README](https://github.com/everyxs/OptionMemory/blob/main/README.md).
