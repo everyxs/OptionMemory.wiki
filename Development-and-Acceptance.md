@@ -300,7 +300,7 @@ Unified observation work has four additional review gates:
 
 A red or unclassified test blocks the next tier and merge. Contract changes return to the specification-change gate. Do not print a pass token or write a successful result file until every assertion has passed. Do not claim the full W16 Stage A exit from the W13–W14 sprint alone.
 
-See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md) and the [complete review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md).
+See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md) and the [complete review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). For sanitized result artifacts, actual IDs, source hashes, and a verified CI result, see the [auditable acceptance evidence package](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md).
 
 ## Documentation precedence
 

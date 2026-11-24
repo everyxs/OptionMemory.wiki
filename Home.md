@@ -81,4 +81,5 @@ The wiki is a navigational summary. The repository remains authoritative for imp
 - [Current issues](https://github.com/everyxs/OptionMemory/issues) · [Milestones](https://github.com/everyxs/OptionMemory/milestones)
 - [Dual-track handbook v5.8](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md)
 - [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md)
+- [Auditable acceptance evidence and source hashes](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md)
 - [Delivery Project — team access](https://github.com/users/everyxs/projects/2)
