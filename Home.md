@@ -27,8 +27,11 @@ These are documented baselines, not a claim that the wiki author reran the suite
 
 ## Latest planning adjustments
 
-The current planning documents are **Stage A spec 0.3.0** and **dual-track handbook v5.8**:
+The current planning documents are **Stage A spec 0.4.0** and **dual-track handbook v5.9**:
 
+- The primary learning path reuses concrete verified trajectories and their implementations, preserving `pi_ref`, version, arguments, pre/post state, outcome, and verification lineage. Abstract procedural generation is deferred to Stage B.
+- One shared sidecar/semantic ingestion pipeline produces one envelope, one classification result, and one projection set per source event—no duplicate sidecar/semantic implementations or duplicate STOMP projections.
+- Runtime hypotheses remain non-instructional projections. Source episodes are excluded from independent validation, and sidecar-only evidence cannot release an Option.
 - All real observations enter authority/privacy/namespace/evidence-mode validation, but only relevant validated observations produce candidates.
 - Deterministic `declarative | procedural | mixed | unknown | insufficient` classification feeds separate FactCandidate/ν-gate and full-bundle approval/evaluation/registration paths.
 - Declarative memories extend beyond preferences to assertions, corrections, recurring context, and other governed facts.
@@ -41,7 +44,7 @@ Stage B adds three follow-ups in dependency order:
 2. **Explicit profile scopes** — Line 2 owns personal, project, shared-team, and explicitly approved cross-project scopes and scope-aware reads.
 3. **Broader structured memory** — Line 2 owns versioned declarative-memory kinds/schemas and safe source/revision/read projections.
 
-These are future plans, not current capabilities. See the [unified observation loop](https://github.com/everyxs/OptionMemory/wiki/Roadmap#the-planned-unified-observation-and-learning-loop) and [Stage B personalization follow-ups](https://github.com/everyxs/OptionMemory/wiki/Roadmap#stage-b-personalization-follow-ups).
+These are future plans, not current capabilities. See the [unified observation loop](https://github.com/everyxs/OptionMemory/wiki/Roadmap#the-planned-unified-observation-and-learning-loop), [Stage B follow-ups](https://github.com/everyxs/OptionMemory/wiki/Roadmap#stage-b-personalization-follow-ups), and the [canonical Stage A concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md).
 
 ## What works today
 
@@ -79,7 +82,7 @@ The wiki is a navigational summary. The repository remains authoritative for imp
 
 - [Repository README](https://github.com/everyxs/OptionMemory/blob/main/README.md) · [中文说明](https://github.com/everyxs/OptionMemory/blob/main/README.zh-CN.md)
 - [Current issues](https://github.com/everyxs/OptionMemory/issues) · [Milestones](https://github.com/everyxs/OptionMemory/milestones)
-- [Dual-track handbook v5.8](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md)
+- [Dual-track handbook v5.9](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md)
 - [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md)
 - [Auditable acceptance evidence and source hashes](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md)
 - [Delivery Project — team access](https://github.com/users/everyxs/projects/2)

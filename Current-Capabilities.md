@@ -111,7 +111,7 @@ The current host session exposes **13 tools**:
 - Production SuperAgent integration is only an isolated compatibility probe.
 - `memory_why`, `query_achievable`, `certify`, RL-ready export, and general generation certification are not available.
 - A passive Learning Planner, full learning bundles, general dataStore adapters, unified observation-driven declarative/procedural learning, proactive prompts, and continuous self-learning remain planned. No unified observation candidate, prompt, or declarative context is currently injected into `planner_context`.
-- Stable individual identity, explicit personal/project/shared-team/approved cross-project profile scopes, and broader versioned structured memories remain future Stage B work, not current capabilities.
+- Stable individual identity, explicit personal/project/shared-team/approved cross-project profile scopes, broader versioned structured memories, and abstract procedural generation remain future Stage B work, not current capabilities. Stage A is limited to concrete verified-trajectory reuse and does not generate abstract skills.
 - Repo acceptance is distinct from pending administrative sign-off by subproject owners.
 
 For future work, continue to [[Roadmap]] and [[Development and acceptance|Development-and-Acceptance]].

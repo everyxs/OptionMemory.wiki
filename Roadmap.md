@@ -2,7 +2,7 @@
 
 > Everything on this page is **planned unless explicitly listed as an accepted phase baseline**. Do not infer implementation or acceptance from the presence of an API, schema, milestone, or pass token here.
 
-The authoritative target is [Dual-Track Development Handbook v5.8](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
+The authoritative target is [Dual-Track Development Handbook v5.9](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
 
 ## Baseline behind the roadmap
 
@@ -45,11 +45,11 @@ Required full-exit outcomes include:
 
 - Empty memory and no forced seed; insufficient evidence returns `need_more_evidence`.
 - Real activity creates an observation context without automatically creating a capability.
-- Compatible evidence can produce a full subtask + Option + Model candidate.
+- Compatible evidence can produce a full subtask + Option + Model candidate using a concrete implementation; no abstract skill is generated in Stage A.
 - Declarative premises, task scope, implementation package, and mandate are validated.
 - Expected and actual world-state changes remain distinct, with postconditions and invariants where applicable.
-- A subsequent natural task or approved isolated real run supplies independent held-out evaluation.
-- The registration gate governs admission; later Planner use and contradictory evidence can lead to release, revision, or revocation.
+- A subsequent natural task or approved isolated real run supplies independent native held-out evaluation, excluding all source episodes.
+- The registration gate governs admission; compatible existing Option/Model implementations are reused or versioned with lineage, and later Planner use and contradictory evidence can lead to release, demotion, revision, or revocation.
 - Schema 14 migration/rollback and the existing regression suite pass.
 - The memory-governance family remains exactly seven tools and no new host tool family is introduced.
 
@@ -59,14 +59,14 @@ See the [Stage A specification index](https://github.com/everyxs/OptionMemory/bl
 
 ```text
 Use an existing Skill or perform an ordinary task
-  → retain native real STOMP evidence
-  → map critical source metadata into an S7 EvidenceEnvelope
+  → retain native real STOMP evidence or explicitly isolated sidecar evidence
+  → map critical source metadata once into an S7 EvidenceEnvelope
   → accumulate compatible task signatures in an observation context
-  → propose a complete subtask + Option + Model bundle
+  → propose a complete subtask + Option + Model bundle using a concrete implementation
   → explicit approval + immutable package + mandate + registration gate
-  → independent S8 LearningRun on held-out evidence
-  → settle/release, revise, reject, or revoke
-  → later Planner selection and continued evaluation
+  → independent native S8 LearningRun on non-source held-out evidence
+  → reuse an existing Option/Model or release a lineage-preserving version
+  → later Planner selection, evaluation, demotion, revision, or revocation
 ```
 
 Key rules:
@@ -76,10 +76,10 @@ Key rules:
 3. **The learning unit is a full bundle.** Option-only learning is insufficient; declarative premises and Model semantics remain part of the chain.
 4. **Two compatible native real observations** are the default MVP proposal threshold, not a success or certification threshold.
 5. **World-state transitions are explicit where applicable.** Track pre-state, anticipated post-state, actual post-state, postconditions, invariants, critique, and drift. Read-only cases do not invent transitions.
-6. **Evaluation is independent.** Learning and held-out references must not overlap; `generator_score=null` prevents self-certification.
-7. **Candidate creation, execution, and publication are separate.** Approval and the registration gate remain mandatory.
-8. **Contradictions reduce authority.** New evidence triggers re-evaluation, revision, or revocation rather than automatic reinforcement.
-9. **Bounded templates only.** No arbitrary implementation generation, direct mnestic writes, or automatic `AGENTS.md` edits.
+6. **Evaluation is independent.** Learning and held-out references must not overlap; `generator_score=null` prevents self-certification. Source episodes cannot independently validate their own candidate.
+7. **Candidate creation, execution, and publication are separate.** Approval and the registration gate remain mandatory. Sidecar evidence can propose but never release; independent native evaluation is required.
+8. **Contradictions reduce authority.** New evidence triggers re-evaluation, revision, demotion, or revocation rather than automatic reinforcement.
+9. **Concrete implementations first.** Reuse a verified trajectory's implementation and preserve version lineage. Stage A does not generate abstract skills or arbitrary code, directly write mnestic, or automatically edit `AGENTS.md`.
 
 ## The planned unified observation and learning loop
 
@@ -89,28 +89,34 @@ Stage A uses one validated observation intake for declarative and procedural lea
 Real observation → authority/privacy/namespace/evidence-mode validation
 → S7 EvidenceEnvelope → deterministic source-specific classification
 → declarative: FactCandidate → S6/ν-gate → facts + J/≺
-→ procedural: S1 candidate → full bundle → approval + independent evaluation + registration → Option/Model
+→ procedural: S1 concrete candidate → full bundle → approval + independent native evaluation + registration → Option/Model
 ```
 
 All real observations may enter validation, but only relevant validated observations produce candidates. Authorized non-personal operational evidence may be collected passively without an additional opt-in. Personal or behavioral evidence requires opt-in and a stable `principal_id` before persistent observation or candidate storage; pre-consent processing is transient. Real, simulated, and sidecar evidence never mix silently.
 
+One shared ingestion pipeline owns connector validation, S7 envelopes, deterministic source-specific semantic mapping, classification, candidate construction, and lineage. The trajectory-specific sidecar adapter preserves raw payload references, deterministic IDs, STOMP mappings, unknown fields, and `SidecarMappingResult` compatibility. One source event produces one envelope, one classification result, and one projection set—not two ingestion implementations or duplicate STOMP projections.
+
 Classification is `declarative | procedural | mixed | unknown | insufficient`. Mixed observations produce separate components with shared source references but no shared authority. Unknown or insufficient patterns remain unmapped or return `need_more_evidence`; never invent a classification, confidence, scope, or task signature. The initial classifier is deterministic and records its version and evidence references.
+
+Concrete procedural candidates preserve the observed `option_id`, `model_id`, `pi_ref`, implementation version, arguments, pre/post state, outcome, and verification provenance. Task signatures map to `proposed_subtask`, not an authoritative subtask before approval. Reuse a compatible existing Option/Model, or create a version preserving `parent_option_id`, `parent_version`, and `origin_event_id`; never duplicate an implementation merely because a new task signature was inferred. Missing implementation evidence produces no abstract Stage A candidate.
+
+The hierarchy is **runtime observation metadata → declarative or concrete procedural candidate → independent evaluation and applicable approval → verified fact or reused/versioned Option/Model → demotion on counterevidence**. Runtime hypotheses are non-instructional read-side projections, not facts, Options, or confirming evidence. Freeze expected effects in `model_event(anticipation)` before subsequent evaluation; compare actual `option_event_observation/outcome` evidence and record `model_event(critique/drift)` for counterevidence. Each candidate gets at most one conclusive verdict per episode, and unresolved trials do not count toward deterministic support/precision. The proposed initial evidence gate—two supporting non-source episodes and precision ≥0.67—is a review heuristic, not calibrated confidence or certification.
 
 Proactive prompts use existing Planner `ask`, `wait`, and `replan` decisions and host approval/event paths. Prompt IDs are deterministic over candidate ID, prompt kind, and principal ID. Prompts are bounded, idempotent, dismissable, and evidence-linked. A prompt response is new evidence or approval input only—it never grants truth, approval, execution, or certification. Personal consent must precede persistent observation; prompts cannot bypass ν-gate, registration, independent evaluation, or Decision Gate.
 
 Only relevant `status="in"` declarative memories enter bounded `declarative_context`; candidates and `out`, `archived`, `contested`, superseded, unrelated, or out-of-scope memories are excluded. Raw observations, sensitive claims, and cross-namespace/principal content are excluded. No observation or prompt creates an Option/Model, changes budgets/effects/mandates, adds a decision type or tool, modifies `AGENTS.md`, or authorizes execution.
 
-The Stage A specifications at **0.3.0** assign the following checks:
+The Stage A specifications at **0.4.0** assign the following checks:
 
-- **PR01A/B:** OBS-ADR-01–08 and OBS-C01–10 cover authority, storage/gates, privacy/identity, classification, inference/prompts, read scope, audit, compatibility, operational observations, personal consent, general declarative memories, replay/correction, self-confirmation, sensitive fields, evidence isolation, and prompt contracts. The M0/W13 gate approves these contracts before dependent work.
-- **PR02A/B:** LIFE-09–13 prove prompts cannot approve/register/execute, mixed candidates cannot bypass full S1 evaluation/registration, replay/dismissal is not approval, partial mixed admission reconciles, and candidates are not presented as active memories/capabilities.
-- **PR03A/B:** DS-09–14 cover validation of all supported observations, consent/identity, non-preference declarative and mixed mappings, unknown/insufficient outcomes, deterministic replay, sensitive content, and no direct writes or combined gates.
-- **PR04A/B:** OBS-P01–12 and OBS-D01–12 cover consent, identity, prompt replay/dismissal, prompt-to-gate separation, general declarative context, namespace/principal filtering, deterministic bounds, stale hashes, scheduler state, authority invariance, mixed paths, correction lineage, partial recovery, sensitive data, and storage authority. The PR04 integration gate precedes PR05.
-- **PR05A/B:** OBS-A01–10 and OBS-E01–06 cover real OpenCode/DSH observation, personal consent and principal isolation, non-preference declarative memories, procedural and mixed paths, unknown/insufficient patterns, prompt idempotency/authority, instruction/mandate precedence, restart/replay/recovery, privacy/retention/erasure, lineage, original-source regression, limitations, and bilingual parity. The existing `STAGE_A_LEARNING_PASS` additionally requires all unified-observation checks.
+- **PR01A/B:** OBS-ADR-01–08 and OBS-C01–10 cover authority, storage/gates, privacy/identity, classification, inference/prompts, read scope, audit, compatibility, operational observations, personal consent, general declarative memories, replay/correction, self-confirmation, sensitive fields, evidence isolation, and prompt contracts. The M0/W13 gate also approves concrete evidence/reuse and source-exclusion contracts before dependent work.
+- **PR02A/B:** LIFE-09–15 prove prompt-safe lifecycle behavior, mixed-candidate separation, replay/reconciliation, read-side status boundaries, implementation/version lineage, no duplicate assets, and rejection of package mismatch, failed verification, and sidecar-only release.
+- **PR03A/B:** DS-09–14 cover validation of all supported observations, consent/identity, non-preference declarative and concrete procedural/mixed mappings, unknown/insufficient outcomes, deterministic replay, one shared ingestion/projection path, sensitive content, and no direct writes or combined gates.
+- **PR04A/B:** OBS-P01–12 and OBS-D01–12 cover consent, identity, prompt replay/dismissal, prompt-to-gate separation, general declarative context, namespace/principal filtering, deterministic bounds, stale hashes, scheduler state, authority invariance, mixed paths, correction lineage, partial recovery, sensitive data, and storage authority. Additional evaluation checks cover expected effects, source exclusion, deterministic support/precision, native held-out evaluation, and no Stage A abstract generation. The PR04 integration gate precedes PR05.
+- **PR05A/B:** OBS-A01–10 and OBS-E01–06 cover concrete OpenCode/DSH reuse, personal consent and principal isolation, non-preference declarative memories, procedural and mixed paths, unknown/insufficient patterns, prompt idempotency/authority, instruction/mandate precedence, restart/replay/recovery, privacy/retention/erasure, lineage, original-source and sidecar regression, limitations, and bilingual parity. The existing `STAGE_A_LEARNING_PASS` additionally requires all unified-observation and concrete-reuse checks.
 
-At W14, the experienced reviewer independently reproduces clean RocksDB and real-host scenarios and inspects actual rows/logs. Post-merge `main` verification remains mandatory. The full W16 exit revalidates observation correction, restart, retention/erasure, lineage, and remote-evidence authority after the remaining W16 work. Imported remote evidence cannot silently become native user confirmation.
+At W14, the experienced reviewer independently reproduces clean RocksDB and real-host scenarios and inspects actual rows/logs, implementation/version lineage, and native held-out evaluation. Post-merge `main` verification remains mandatory. The full W16 exit revalidates observation correction, restart, retention/erasure, lineage, and remote-evidence authority after the remaining W16 work. Imported remote evidence cannot silently become native user confirmation.
 
-See the [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), [PR03 evidence adapters](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr03-evidence-adapters.md), [PR04 specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr04-learning-planner.md), and [review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). These are planned tests and gates, not current passing evidence.
+See the [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), [canonical concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md), [PR03 evidence adapters](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr03-evidence-adapters.md), [PR04 specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr04-learning-planner.md), and [review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). These are planned tests and gates, not current passing evidence.
 
 ## Stage B — continuous learning and semantic evidence
 
@@ -138,7 +144,17 @@ These are future Stage B capabilities, not additional Stage A acceptance claims.
 - **MEM-02:** unknown or sensitive fields remain unmapped/excluded and never reach Planner context or logs.
 - **MEM-03:** scope/correction/restart/replay preserves fact/version lineage and deterministic read behavior without duplicates or cross-scope leakage.
 
-These follow-ups require identity, privacy, public-contract, and cross-line experienced review before implementation. Existing Stage A OBS and DS tests remain their prerequisite; future ID/SCOPE/MEM tests are added only when the corresponding Stage B issue is opened.
+These personalization follow-ups require identity, privacy, public-contract, and cross-line experienced review before implementation. Existing Stage A OBS and DS tests remain their prerequisite; future ID/SCOPE/MEM tests are added only when the corresponding Stage B issue is opened.
+
+### Stage B abstract procedural generation
+
+Abstract skills remain procedural candidates, not declarative memories. Generate them only after concrete trajectory reuse is exhausted, using bounded curated implementations or plan templates with explicit `proposed_subtask`, immutable packages, approval, and independent native evaluation. Stage A must not generate abstract skills or arbitrary implementations.
+
+- **GEN-01:** missing implementation evidence produces `unknown`/`insufficient` in Stage A and never creates an abstract candidate; Stage B evaluates a bounded abstract candidate through the full procedural lifecycle.
+- **GEN-02:** abstract generation never duplicates an existing implementation and preserves `parent_option_id`, `parent_version`, and `origin_event_id` when a version is created.
+- **GEN-03:** generated packages remain untrusted until package hash, approval, mandate, registration, and independent native evaluation pass; sidecar-only evidence cannot release them.
+
+Stage A concrete-learning tests are a prerequisite. GEN cases are added only when the corresponding Stage B issue is opened; they are not Stage A acceptance claims.
 
 ### Line 1: runtime, continuous learning, and SuperAgent
 
@@ -147,7 +163,7 @@ These follow-ups require identity, privacy, public-contract, and cross-line expe
 - Scheduled re-evaluation, new capability versions, release, and rollback.
 - Production `superagent-adapter v0.1` after its runtime prerequisites.
 - Persistent SuperAgent memory adaptation and learning approval/stop.
-- Active planning/generation, certification evidence from compliant real evaluations, and active memory governance.
+- Bounded abstract procedural generation with GEN-01–03, certification evidence from compliant real evaluations, and active memory governance.
 - Dual-host release candidates: planned `v0.3.0` with eight memory tools, then `v0.4.0` with ten.
 
 These tool-count changes belong to Stage B; they are not permission to change the current 13-tool or Stage A contracts early.

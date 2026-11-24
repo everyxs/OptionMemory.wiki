@@ -125,7 +125,7 @@ pnpm build
 pnpm test
 ```
 
-The current documented baseline is **37 files and 135/135 tests passing**. Tests use isolated instances and do not require a production 9070 service.
+The current documented baseline is **38 files and 137/137 tests passing**. Tests use isolated instances and do not require a production 9070 service.
 
 Additional accepted workflows:
 

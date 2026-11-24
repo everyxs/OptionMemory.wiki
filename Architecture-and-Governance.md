@@ -152,6 +152,26 @@ Mandate, explicit project/safety rules, and Decision Gate remain non-overridable
 
 This is a planned Stage A capability, not a current feature. No observation relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, combined admission gate, or new host tool family is introduced.
 
+### Concrete trajectory reuse
+
+The primary learning path reuses concrete verified trajectories and existing implementations rather than generating abstract skills in Stage A:
+
+```text
+Concrete verified trajectory
+→ existing implementation and outcome chain confirmed
+→ candidate with actual pi_ref/version/arguments
+→ independent evaluation on a non-source episode
+→ approved Option reuse or lineage-preserving version
+→ verified Planner guidance
+→ demotion on contradictory evidence
+```
+
+A concrete procedural candidate retains `option_id`, `model_id`, `pi_ref`, version, arguments, pre/post state, outcome, and verification provenance. Reuse the existing Option/Model or preserve lineage through `parent_option_id`, `parent_version`, and `origin_event_id`; never duplicate an implementation merely because a new task signature was inferred. Missing implementation evidence returns `unknown` or `insufficient` and never generates an abstract skill.
+
+Runtime hypotheses remain non-instructional projections. Expected effects are frozen before subsequent evaluation and compared with actual post-state. Source episodes are excluded from independent validation, with at most one conclusive verdict per candidate per episode. Sidecar evidence can propose but cannot release; independent native evaluation is required.
+
+Sidecar is the trajectory-specific compatibility implementation of the shared semantic mapper, not a second observation authority or a duplicate implementation of that mapper. One source event produces one envelope, one classification result, and one projection set. `devNotes/stage-a/concrete-learning-tests.md` defines the concrete reuse, duplicate-ingestion, source-exclusion, precision, native-evaluation, and abstract-generation-prohibition scenarios.
+
 ### Stage B personalization follow-ups
 
 These future capabilities extend the unified observation lane rather than creating a separate personalization subsystem. Delivery order is **stable individual identity → explicit profile scopes → broader structured memory**. W22 remains hardening only.
