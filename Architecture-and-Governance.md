@@ -152,6 +152,16 @@ Mandate, explicit project/safety rules, and Decision Gate remain non-overridable
 
 This is a planned Stage A capability, not a current feature. No observation relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, combined admission gate, or new host tool family is introduced.
 
+### Stage B personalization follow-ups
+
+These future capabilities extend the unified observation lane rather than creating a separate personalization subsystem. Delivery order is **stable individual identity → explicit profile scopes → broader structured memory**. W22 remains hardening only.
+
+- **Stable individual identity — Line 1:** authenticated `principal_id` lifecycle and host/principal mapping across OpenCode, DSH, restart, and handoff. Identity is never inferred from session names or arbitrary client input. ID-01–03 cover principal separation, stable mapping, ambiguous identity, departure, disablement, and erasure.
+- **Explicit profile scopes — Line 2:** personal, project, shared-team, and explicitly approved cross-project scopes with scope-aware candidate/read/revision semantics. Personal is the default boundary; cross-namespace or cross-principal sharing requires explicit approval. SCOPE-01–03 cover scope isolation, sharing authority, and conflicting values.
+- **Broader structured memory — Line 2:** versioned declarative-memory kinds/schemas with source, principal/scope, evidence mode, classification, and revision lineage. MEM-01–03 cover versioned-kind round-trips, unknown/sensitive-field exclusion, and deterministic correction/restart/replay.
+
+Line 1 reviews mandate, Decision Gate, and bounded Planner consumption. These follow-ups require identity/privacy/public-contract and cross-line experienced review before implementation and do not create a new top-level asset family or combined admission gate.
+
 ## Security and privacy invariants
 
 - Isolate test storage and Markdown roots from production.

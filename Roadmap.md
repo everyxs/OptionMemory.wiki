@@ -2,7 +2,7 @@
 
 > Everything on this page is **planned unless explicitly listed as an accepted phase baseline**. Do not infer implementation or acceptance from the presence of an API, schema, milestone, or pass token here.
 
-The authoritative target is [Dual-Track Development Handbook v5.7](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
+The authoritative target is [Dual-Track Development Handbook v5.8](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
 
 ## Baseline behind the roadmap
 
@@ -116,8 +116,33 @@ See the [Stage A specification index](https://github.com/everyxs/OptionMemory/bl
 
 **Target: W17–W21.** See the [Stage B milestone](https://github.com/everyxs/OptionMemory/milestone/3).
 
+### Stage B personalization follow-ups
+
+These are future Stage B capabilities, not additional Stage A acceptance claims. They extend the unified observation lane rather than creating a separate personalization subsystem. Delivery order is **stable individual identity → explicit profile scopes → broader structured memory**. W22 remains validation and hardening only.
+
+**Stable individual identity — Line 1.** Define authenticated `principal_id` lifecycle and host/principal mapping across OpenCode, DSH, restart, and handoff. Identity must not be inferred from session names, profile text, or arbitrary client input. Principal-bound prompts and approvals remain idempotent and evidence-linked.
+
+- **ID-01:** two principals in one namespace keep distinct observations, candidates, facts, prompts, and read projections with no fallback to namespace as identity.
+- **ID-02:** host/principal mapping remains stable across restart and handoff; unauthenticated or ambiguous identity produces no personal projection.
+- **ID-03:** departure, disablement, and erasure remove personal projections while retaining only permitted governance lineage and never reviving personal observations.
+
+**Explicit profile scopes — Line 2.** Define personal, project, shared-team, and explicitly approved cross-project scopes, with scope-aware candidate/read/revision semantics. Personal is the default boundary. Cross-namespace or cross-principal sharing requires explicit approval and preserves source, principal, scope, and approval lineage. Line 1 reviews mandate and Planner authority boundaries.
+
+- **SCOPE-01:** personal/project/team/approved cross-project fixtures apply the intended scope and default to no sharing.
+- **SCOPE-02:** cross-project or cross-principal sharing requires explicit approval and never overrides current user instruction, mandate, or Decision Gate.
+- **SCOPE-03:** conflicting profile values retain their distinct scopes and revision chains rather than being merged silently.
+
+**Broader structured memory — Line 2.** Define versioned declarative-memory kinds and schemas for profile/context records beyond response style and workflow choice. Structured records retain source, principal/scope, evidence mode, candidate classification, and revision lineage. Unknown fields remain unmapped, and arbitrary free-form profiles, raw observations, secrets, and unsupported values never enter Planner context. Line 1 owns bounded Planner consumption and injection limits.
+
+- **MEM-01:** new versioned kinds round-trip through the unified observation/classification path without creating a new top-level asset family or combined admission gate.
+- **MEM-02:** unknown or sensitive fields remain unmapped/excluded and never reach Planner context or logs.
+- **MEM-03:** scope/correction/restart/replay preserves fact/version lineage and deterministic read behavior without duplicates or cross-scope leakage.
+
+These follow-ups require identity, privacy, public-contract, and cross-line experienced review before implementation. Existing Stage A OBS and DS tests remain their prerequisite; future ID/SCOPE/MEM tests are added only when the corresponding Stage B issue is opened.
+
 ### Line 1: runtime, continuous learning, and SuperAgent
 
+- Stable individual identity and host/principal mapping with ID-01–03 acceptance cases.
 - Shared continuous planner runtime, lease, handoff, and recovery.
 - Scheduled re-evaluation, new capability versions, release, and rollback.
 - Production `superagent-adapter v0.1` after its runtime prerequisites.
@@ -129,6 +154,8 @@ These tool-count changes belong to Stage B; they are not permission to change th
 
 ### Line 2: dataStore, evidence, and read-side semantics
 
+- Explicit personal/project/shared-team/approved cross-project profile scopes and scope-aware reads with SCOPE-01–03 acceptance cases.
+- Broader versioned structured declarative memories and safe source/revision/read projections with MEM-01–03 acceptance cases.
 - S6/S7/S8 evidence and evaluation mapping across local/remote sources.
 - `memory_why`, six-tuple queries, decision-chain reads, and event export.
 - RL-ready read-only export and Horn-rule validation baseline.

@@ -206,11 +206,11 @@ See the repository [CONTRIBUTING.md](https://github.com/everyxs/OptionMemory/blo
 
 ### Line 1 — lifecycle, Learning Planner, and runtime
 
-Owns the lifecycle ADR and procedural candidate storage/migration, registration and execution, release/revoke behavior, Learning Planner, Model transition/evaluation, runtime recovery, and associated acceptance. For unified observation learning, Line 1 also owns authority/privacy/identity/audit ADR decisions, bounded proactive Planner prompts, declarative context and fact/version hash binding, scheduler propagation, OBS-P tests, and OBS-A runtime/real-host evidence.
+Owns the lifecycle ADR and procedural candidate storage/migration, registration and execution, release/revoke behavior, Learning Planner, Model transition/evaluation, runtime recovery, and associated acceptance. For unified observation learning, Line 1 also owns authority/privacy/identity/audit ADR decisions, bounded proactive Planner prompts, declarative context and fact/version hash binding, scheduler propagation, OBS-P tests, and OBS-A runtime/real-host evidence. Stage B adds stable individual identity and host/principal mapping with ID-01–03 acceptance cases.
 
 ### Line 2 — dataStore, evidence semantics, and recall/lineage
 
-Owns evidence contracts, connectors and semantic mappers, controlled evidence ingestion, recall/projection annotations, source/revision lineage, held-out packages, and evidence/regression documentation. For unified observation learning, Line 2 also owns the S7 ObservationPattern payload, deterministic declarative/procedural/mixed/unknown/insufficient classification, candidate/prompt lineage, S6 validation, live declarative-memory query, revision/reconciliation, OBS-C/OBS-D/DS-09–14 tests, and OBS-E evidence/documentation.
+Owns evidence contracts, connectors and semantic mappers, controlled evidence ingestion, recall/projection annotations, source/revision lineage, held-out packages, and evidence/regression documentation. For unified observation learning, Line 2 also owns the S7 ObservationPattern payload, deterministic declarative/procedural/mixed/unknown/insufficient classification, candidate/prompt lineage, S6 validation, live declarative-memory query, revision/reconciliation, OBS-C/OBS-D/DS-09–14 tests, and OBS-E evidence/documentation. Stage B adds explicit personal/project/shared-team/approved cross-project profile scopes and broader versioned structured memories, with SCOPE-01–03 and MEM-01–03 acceptance cases.
 
 Follow the exact [file ownership and shared-file merge order](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md). Do not create an unowned parallel abstraction instead of using the owning line's contract.
 
@@ -306,7 +306,7 @@ See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob
 
 When planning documents disagree, the current handbook defines this order:
 
-1. Dual-track handbook v5.7 for staging, ownership, learning/evidence contracts, gates, and schedule.
+1. Dual-track handbook v5.8 for staging, ownership, learning/evidence contracts, gates, and schedule.
 2. Full domain roadmap for domain goals, phase baselines, and dataStore requirements.
 3. Acceptance documents and phase baselines for historical evidence.
 4. README for installation and everyday operation.
