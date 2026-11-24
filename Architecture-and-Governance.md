@@ -172,6 +172,31 @@ Runtime hypotheses remain non-instructional projections. Expected effects are fr
 
 Sidecar is the trajectory-specific compatibility implementation of the shared semantic mapper, not a second observation authority or a duplicate implementation of that mapper. One source event produces one envelope, one classification result, and one projection set. `devNotes/stage-a/concrete-learning-tests.md` defines the concrete reuse, duplicate-ingestion, source-exclusion, precision, native-evaluation, and abstract-generation-prohibition scenarios.
 
+### Unified Options, retrieval, and prequential fan-out
+
+Spec 0.5.0 gives NL and implementation-backed Options the same procedural identity, retrieval, lifecycle, Decision Gate, and why-provenance:
+
+```text
+Concrete implementation Option → Decision Gate → controlled code/tool fulfillment
+Trajectory-level NL Option → Decision Gate → controlled host inference
+```
+
+Both require complete Option + Model bundles and immutable packages. NL Options use `pi_type="natural_language"` and immutable trajectory-policy packages, not generalized abstract Skills or reserved plan templates. An unavailable NL handler blocks. NL output cannot directly invoke tools; downstream tool/code actions require another authorized decision.
+
+Only trajectory-level, episode-proximate, evidence-linked NL hypotheses enter runtime guidance, and immediate hypotheses expire with the episode. Verified NL Options remain restricted to their concrete trajectory scope. Generalized abstract NL Skills remain Stage B.
+
+`planner_options` lists both fulfillment kinds with additive `fulfillment` metadata and exact versions. Fixed Cozo queries perform hard eligibility filtering; application-level deterministic ranking handles episode/task proximity, schema/action compatibility, evidence, current version, and tie-breaks. Planner hashes cover exact returned Option/policy IDs and versions. Mem is an episode cache, not another authority; RocksDB is the persistent store. Current placeholder embeddings do not provide semantic scores.
+
+Before an authorized implementation or inference, the Learning Planner registers every eligible hidden candidate with compatible trajectory scope/action and a frozen falsifiable effect specification. `audit_id` binds candidate/version, episode, selected Option event, and predicate hash; `verdict_key` binds candidate/version and episode. Source-episode and verdict exclusions are checked at registration and recording.
+
+One real execution can produce independent supporting, contradictory, or unresolved verdicts for several candidates. It cannot validate a distinct implementation or NL policy without that procedure's own approved native execution. Missing evidence remains unresolved, overflow stays pending, and eligible terminal/user/external evidence can resolve pending trials. Hidden candidates never enter actor guidance, and actor-influenced outcomes cannot independently confirm their source candidate.
+
+Fixed reviewed Horn/Datalog queries propagate only explicit `affected`, `guidance_eligible`, `option_retrievable`, and `contested` consequences. Required contradictions use existing revision/demotion paths; alternative valid justifications remain effective. Support never automatically flows to dependents, merge children, or similar Options. Declarative claims still require FactCandidate → S6/ν-gate → facts + J/≺.
+
+Why-provenance links source executions, candidate/policy/predicate versions, audit/verdicts, merge parents, generator/validator and rule versions, approval/mandate, fulfillment, and affected entities. Merges create immutable versions rather than overwriting verified originals or summing votes. No arbitrary Horn-rule activation or R4 change is permitted.
+
+`devNotes/stage-a/procedural-options-tests.md` defines the unified POL, STEP, RET, MERGE, DELAY, HORN, WHY, AUDIT, PROP, and GATE-NL scenarios. These are planned contracts, not current capabilities.
+
 ### Stage B personalization follow-ups
 
 These future capabilities extend the unified observation lane rather than creating a separate personalization subsystem. Delivery order is **stable individual identity → explicit profile scopes → broader structured memory**. W22 remains hardening only.
@@ -182,6 +207,12 @@ These future capabilities extend the unified observation lane rather than creati
 
 Line 1 reviews mandate, Decision Gate, and bounded Planner consumption. These follow-ups require identity/privacy/public-contract and cross-line experienced review before implementation and do not create a new top-level asset family or combined admission gate.
 
+### Stage B generated rules and explanation
+
+Generalized abstract NL Skills remain subject to the full Option lifecycle. Generated Horn-rule candidates may organize knowledge and normalize in-episode mining, but begin untrusted with source/merge/generator/validator provenance. Structural validation rejects unsafe recursion/negation, unauthorized effects, arbitrary CozoScript, and scope/schema violations. Positive, negative, counterexample, replay, and dependency-invalidation tests are required before activation. Identical approved rule versions and inputs must produce deterministic Mem/RocksDB results without changing R4 or Decision Gate.
+
+Generated rules produce metadata and candidates, not generalized runtime NL instructions or execution authority. Evaluated semantic embeddings/HNSW, optional audit masking and post-promotion utility experiments, and sanitized `memory_why` explanations also remain Stage B work, not current capabilities.
+
 ## Security and privacy invariants
 
 - Isolate test storage and Markdown roots from production.
@@ -189,7 +220,7 @@ Line 1 reviews mandate, Decision Gate, and bounded Planner consumption. These fo
 - Keep credentials and excluded content out of projections, logs, fixtures, and evidence packages.
 - Do not automatically modify `AGENTS.md` or host profiles.
 - Do not turn recalled content into new instructions or expanded mandates.
-- Candidate implementation code is untrusted; approval and hashes do not replace review, sandboxing, and least privilege.
+- Candidate implementation code and NL policy packages are untrusted; approval and hashes do not replace review, sandboxing, and least privilege.
 - Personal-memory retention and erasure require explicit policy rather than unlimited-retention assumptions.
 
 For the target design, see the [dual-track handbook](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). Current accepted behavior remains defined by code and acceptance evidence, not by this planned diagram.

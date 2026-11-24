@@ -27,24 +27,20 @@ These are documented baselines, not a claim that the wiki author reran the suite
 
 ## Latest planning adjustments
 
-The current planning documents are **Stage A spec 0.4.0** and **dual-track handbook v5.9**:
+The current planning documents are **Stage A spec 0.5.0** and **dual-track handbook v6.0**:
 
-- The primary learning path reuses concrete verified trajectories and their implementations, preserving `pi_ref`, version, arguments, pre/post state, outcome, and verification lineage. Abstract procedural generation is deferred to Stage B.
-- One shared sidecar/semantic ingestion pipeline produces one envelope, one classification result, and one projection set per source event—no duplicate sidecar/semantic implementations or duplicate STOMP projections.
-- Runtime hypotheses remain non-instructional projections. Source episodes are excluded from independent validation, and sidecar-only evidence cannot release an Option.
-- All real observations enter authority/privacy/namespace/evidence-mode validation, but only relevant validated observations produce candidates.
-- Deterministic `declarative | procedural | mixed | unknown | insufficient` classification feeds separate FactCandidate/ν-gate and full-bundle approval/evaluation/registration paths.
-- Declarative memories extend beyond preferences to assertions, corrections, recurring context, and other governed facts.
-- Authorized non-personal evidence may be collected passively; personal evidence requires opt-in and stable principal identity before persistence.
-- Proactive Planner prompts are bounded, idempotent, dismissable, and evidence-linked. Prompt responses never grant truth, approval, execution, or certification.
+- Concrete implementation-backed and trajectory-level natural-language Options share full Option + Model bundles, deterministic retrieval, approval/registration, Decision Gate, and why-provenance. NL Options use immutable policy packages and controlled host inference; code Options retain their existing implementation path.
+- An authorized NL procedure does not authorize arbitrary tools mentioned in its text. Every downstream tool/code action requires another authorized execute decision. Missing NL handlers and attempted gate bypasses block.
+- Stepwise triggers extract evidence from both fulfillment paths. Before an authorized execution, every eligible hidden candidate with a compatible scope/action and frozen falsifiable effect specification is registered for prequential fan-out evaluation.
+- One actual execution can produce independent supporting, contradictory, or unresolved verdicts for several candidates. It cannot validate a distinct implementation or NL policy without that procedure's own approved native execution.
+- Deterministic Cozo eligibility filters plus application-level episode/task/action ranking govern unified `planner_options`. Mem is an episode cache; RocksDB is the persistent authority. Placeholder embeddings do not provide semantic scoring.
+- Fixed Horn/Datalog rules and why-provenance propagate only scoped `affected`, eligibility, conflict, and demotion consequences through explicit dependencies. They never manufacture independent support, canonical facts, or execution authority.
+- One shared sidecar/semantic ingestion pipeline produces one envelope, one classification result, and one projection set per source event. Optional LLM policy/merge proposals remain untrusted until deterministic validation.
+- Declarative memories remain separate from procedural Options. Authorized non-personal evidence may be passive; personal evidence requires opt-in and stable principal identity before persistence. Prompts never grant truth, approval, execution, or certification.
 
-Stage B adds three follow-ups in dependency order:
+Stage B adds stable individual identity, explicit profile scopes, broader structured memory, generalized abstract procedural generation, governed Horn-rule generation, evaluated semantic retrieval, optional masking/utility experiments, and `memory_why`.
 
-1. **Stable individual identity** — Line 1 owns authenticated `principal_id` lifecycle and host/principal mapping.
-2. **Explicit profile scopes** — Line 2 owns personal, project, shared-team, and explicitly approved cross-project scopes and scope-aware reads.
-3. **Broader structured memory** — Line 2 owns versioned declarative-memory kinds/schemas and safe source/revision/read projections.
-
-These are future plans, not current capabilities. See the [unified observation loop](https://github.com/everyxs/OptionMemory/wiki/Roadmap#the-planned-unified-observation-and-learning-loop), [Stage B follow-ups](https://github.com/everyxs/OptionMemory/wiki/Roadmap#stage-b-personalization-follow-ups), and the [canonical Stage A concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md).
+These are future plans, not current capabilities. See the [unified observation loop](https://github.com/everyxs/OptionMemory/wiki/Roadmap#the-planned-unified-observation-and-learning-loop), [unified Option and fan-out design](https://github.com/everyxs/OptionMemory/wiki/Roadmap#unified-procedural-options-and-prequential-fan-out), [Stage B follow-ups](https://github.com/everyxs/OptionMemory/wiki/Roadmap#stage-b-personalization-follow-ups), and the canonical [concrete-learning](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md) and [procedural-options](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md) test plans.
 
 ## What works today
 
@@ -82,7 +78,7 @@ The wiki is a navigational summary. The repository remains authoritative for imp
 
 - [Repository README](https://github.com/everyxs/OptionMemory/blob/main/README.md) · [中文说明](https://github.com/everyxs/OptionMemory/blob/main/README.zh-CN.md)
 - [Current issues](https://github.com/everyxs/OptionMemory/issues) · [Milestones](https://github.com/everyxs/OptionMemory/milestones)
-- [Dual-track handbook v5.9](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md)
+- [Dual-track handbook v6.0](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md)
 - [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md)
 - [Auditable acceptance evidence and source hashes](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md)
 - [Delivery Project — team access](https://github.com/users/everyxs/projects/2)

@@ -206,11 +206,11 @@ See the repository [CONTRIBUTING.md](https://github.com/everyxs/OptionMemory/blo
 
 ### Line 1 — lifecycle, Learning Planner, and runtime
 
-Owns the lifecycle ADR and procedural candidate storage/migration, registration and execution, release/revoke behavior, Learning Planner, Model transition/evaluation, runtime recovery, and associated acceptance. For unified observation learning, Line 1 also owns authority/privacy/identity/audit ADR decisions, bounded proactive Planner prompts, declarative context and fact/version hash binding, scheduler propagation, OBS-P tests, and OBS-A runtime/real-host evidence. Concrete learning adds implementation reuse/version lineage, runtime hypotheses, expected/actual effect evaluation, native held-out verification, and demotion without changing existing gates. Stage B adds stable individual identity and host/principal mapping with ID-01–03 acceptance cases and bounded abstract procedural generation with GEN-01–03.
+Owns the lifecycle ADR and procedural candidate storage/migration, registration and execution, release/revoke behavior, Learning Planner, Model transition/evaluation, runtime recovery, and associated acceptance. For unified observation learning, Line 1 also owns authority/privacy/identity/audit ADR decisions, bounded proactive Planner prompts, declarative context and fact/version hash binding, scheduler propagation, OBS-P tests, and OBS-A runtime/real-host evidence. Concrete learning adds implementation reuse/version lineage, runtime hypotheses, expected/actual effect evaluation, native held-out verification, and demotion. Unified procedural work adds immutable NL Option packages, inference/effect decisions, controlled NativeAdapter/OptionExecutor fulfillment, unified `planner_options`, deterministic retrieval, prequential fan-out registration, audit/hash propagation, and POL/GATE-NL/AUDIT/RET tests. Stage B adds stable individual identity and host/principal mapping with ID-01–03 and generalized abstract generation with GEN-01–08.
 
 ### Line 2 — dataStore, evidence semantics, and recall/lineage
 
-Owns evidence contracts, connectors and semantic mappers, controlled evidence ingestion, recall/projection annotations, source/revision lineage, held-out packages, and evidence/regression documentation. For unified observation learning, Line 2 also owns the S7 ObservationPattern payload, deterministic declarative/procedural/mixed/unknown/insufficient classification, candidate/prompt lineage, S6 validation, live declarative-memory query, revision/reconciliation, OBS-C/OBS-D/DS-09–14 tests, and OBS-E evidence/documentation. One shared sidecar/semantic ingestion pipeline preserves concrete trajectory evidence and produces one projection set per source event. Stage B adds explicit personal/project/shared-team/approved cross-project profile scopes and broader versioned structured memories, with SCOPE-01–03 and MEM-01–03 acceptance cases.
+Owns evidence contracts, connectors and semantic mappers, controlled evidence ingestion, recall/projection annotations, source/revision lineage, held-out packages, and evidence/regression documentation. For unified observation learning, Line 2 also owns the S7 ObservationPattern payload, deterministic declarative/procedural/mixed/unknown/insufficient classification, candidate/prompt lineage, S6 validation, live declarative-memory query, revision/reconciliation, OBS-C/OBS-D/DS-09–14 tests, and OBS-E evidence/documentation. One shared sidecar/semantic ingestion pipeline preserves concrete trajectory evidence and produces one projection set per source event. Unified procedural work adds StepTrigger payloads, general code/NL extraction, optional untrusted policy/merge proposals, fan-out verdict evaluation, delayed evidence, immutable merge and why-provenance, fixed Horn dependency queries, lexical candidate fallback, and STEP/DS-15–20/MERGE/DELAY/HORN/WHY/PROP tests. Stage B adds explicit personal/project/shared-team/approved cross-project profile scopes and broader versioned structured memories, with SCOPE-01–03 and MEM-01–03 acceptance cases.
 
 Follow the exact [file ownership and shared-file merge order](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md). Do not create an unowned parallel abstraction instead of using the owning line's contract.
 
@@ -287,42 +287,59 @@ The following are implementation targets, **not currently available pass evidenc
 - `scripts/stage_a_lifecycle_acceptance.ts` → `STAGE_A_LIFECYCLE_PASS`
 - `scripts/stage_a_learning_acceptance.ts` → `STAGE_A_LEARNING_PASS`
 
-Their requirements cover migration/rollback, the governed lifecycle, passive learning without forced seeds, complete bundles, Model transitions, independent held-out evaluation, source authority, recovery, and existing bilingual/memory regression. Spec 0.4.0 makes concrete verified-trajectory reuse the primary scenario, with implementation/version lineage, source-episode exclusion, independent native evaluation, no duplicate assets, and no Stage A abstract-skill generation.
+Their requirements cover migration/rollback, governed lifecycle, passive learning without forced seeds, complete bundles, Model transitions, independent native evaluation, source authority, recovery, and existing bilingual/memory regression. Spec 0.5.0 retains the concrete-reuse scenario and adds trajectory-level natural-language Options, stepwise extraction, unified procedural retrieval, prequential fan-out, delayed evidence, and scoped Horn/provenance propagation.
 
-The unified scenarios are **OBS-C01–10** for contracts, **LIFE-09–15** for lifecycle and concrete reuse, **DS-09–14** for observation mapping/classification/shared ingestion, **OBS-P01–12** for Planner/runtime, **OBS-D01–12** for candidate evidence/revision, **OBS-A01–10** for end-to-end/real-host acceptance, and **OBS-E01–06** for evidence/documentation. Evaluation invariants additionally cover expected effects frozen before execution, source-episode exclusion, one conclusive verdict per candidate/episode, deterministic support/precision, and native evaluation before release. Declarative evidence does not enter held-out Skill evaluation.
+Both NL and implementation-backed Options require complete Option + Model bundles, immutable packages, approval, registration, and Decision Gate for their declared fulfillment. NL Options use immutable trajectory-policy packages and controlled host inference. They do not directly invoke tools and do not validate a different policy or implementation through another Option's execution.
 
-The [canonical concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md) defines `alpha.json`, `beta.json`, `gamma-heldout.json`, `delta-heldout.json`, `mixed.json`, `unknown.json`, `insufficient.json`, `personal-denied.json`, `sensitive.json`, `rejected.json`, and `duplicate.json` under `tests/fixtures/stage-a/`. Alpha and beta supply compatible concrete `markdown-note@v1` trajectories; gamma and delta are disjoint, approved native evaluation episodes. The proposed initial evidence gate of two supporting non-source episodes and precision ≥0.67 is a review heuristic, not calibrated confidence or certification. These are planned fixtures and tests, not files or results added by this planning change.
+The [concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md) retains alpha/beta source trajectories and gamma/delta disjoint native evaluations plus all earlier MIG/LRN/OBS/DS/LIFE requirements. The [procedural-options test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md) adds:
+
+- **STEP-01–06** for code/NL stepwise extraction and replay.
+- **POL-01–08** for complete policy bundles, trajectory scope, unified listing, and runtime expiry.
+- **RET-01–06** for deterministic filtering, ranking, bounds, hashes, and Mem/Rocks parity.
+- **MERGE-01–05** for immutable paraphrase merging and no support inflation.
+- **DELAY-01–04** for pending/terminal evidence and recovery.
+- **HORN-01–04** for fixed eligibility/dependency rules and no arbitrary activation.
+- **WHY-01–04** for reversible sanitized provenance.
+- **AUDIT-01–10** for one-execution/multi-candidate evaluation, eligibility, source/verdict deduplication, delayed feedback, overflow, and restart.
+- **PROP-01–06** for scoped consequence propagation without support or authority transfer.
+- **GATE-NL-01–06** for authorized inference, missing handlers, invalid output, excessive effects, and attempted tool bypass.
+
+These are planned fixtures and tests, not files or passing results added by this planning change. Positive NL acceptance requires actual controlled OpenCode/DSH inference and independent verification; a missing-handler test covers only the blocked path.
 
 The existing learning acceptance script—not a new script or pass token—must additionally report:
 
 ```json
 {
-  "concrete_trajectory_reuse": true,
-  "native_independent_evaluation": true,
-  "source_episode_exclusion": true,
-  "no_duplicate_assets": true,
-  "no_abstract_generation": true
+  "stepwise_option_extraction": true,
+  "prequential_candidate_fanout": true,
+  "provenance_scoped_propagation": true,
+  "nl_option_decision_gate": true,
+  "nl_option_fulfillment_evidence": true,
+  "deterministic_procedural_retrieval": true,
+  "policy_merge_and_why_lineage": true,
+  "negative_delayed_evaluation": true,
+  "nl_tool_authority_preserved": true
 }
 ```
 
-Record actual observation envelope, declarative fact, procedural candidate, prompt event, native-evaluation Option event, implementation/version lineage, and learning-context hash IDs. Use `nativeEvaluationOptionEventId` for the native evaluation event. Sidecar-only evidence cannot satisfy the native-evaluation requirement.
+Record actual observation envelope, declarative fact, procedural candidate, prompt event, native-evaluation Option event, and learning-context hash IDs as before. Also record `nlEvaluationOptionEventId`, `fanoutLearningRunId`, policy/package hashes, audit IDs, verdict keys, originating execution IDs, rule/evaluator versions, and affected-entity references. Sidecar-only evidence, generated prose, and model self-scores cannot satisfy native code or NL evaluation.
 
 Unified observation work has four additional review gates:
 
-1. **M0/W13:** domain owner approves the required Stage A scope; experienced reviewer approves authority, consent/identity/retention, public Planner hash, prompt semantics, concrete implementation/version lineage, source exclusion, and cross-line classification/candidate contracts, then independently runs PR01 and baseline tests.
-2. **PR04 integration:** both lines provide independent self-test packages; OBS-P/OBS-D, concrete evaluation invariants, and the full suite pass on isolated Mem/RocksDB, including authorized non-personal, personal-consent, declarative non-preference, concrete procedural, mixed, unknown, and prompt-replay scenarios through one intake. No duplicate ingestion, STOMP projection, Option/Model, or abstract generation is permitted.
-3. **W14:** the experienced reviewer independently reproduces clean RocksDB and real OpenCode/DSH scenarios, inspects actual rows/logs and native held-out evidence, and verifies zero cross-namespace/principal leaks, unauthorized effects, personal evidence persisted without consent, sensitive injections, prompt-derived authority, source-episode validation, or duplicate assets.
-4. **Post-merge/W16:** rerun build/tests and both acceptance scripts on `main`; revalidate observation correction, restart, retention/erasure, lineage, native independent evaluation, and remote-source authority at the full Stage A exit.
+1. **M0/W13:** approve authority, consent/identity/retention, public Planner and Option schemas, prompt semantics, concrete implementation/policy-package lineage, inference budget/privacy, fulfillment-adapter boundaries, fan-out identities, deterministic retrieval, fixed Horn rules, and propagation provenance before dependent work.
+2. **PR04 integration:** both lines provide independent self-test packages; all existing OBS-P/OBS-D and new procedural-option suites pass on isolated Mem/RocksDB, including one execution with multiple per-candidate verdicts and no hidden-candidate injection, unsupported propagation, duplicate projections, or abstract generation.
+3. **W14:** the experienced reviewer independently reproduces clean RocksDB and real OpenCode/DSH scenarios, inspects actual rows/logs and native code/NL evaluation, and verifies zero cross-namespace/principal leaks, unauthorized effects, personal evidence persisted without consent, sensitive injections, prompt-derived authority, source-episode validation, direct NL-to-tool execution, or duplicate assets.
+4. **Post-merge/W16:** rerun build/tests and both acceptance scripts on `main`; revalidate observation correction, restart, retention/erasure, lineage, native independent evaluation, retrieval/propagation, and remote-source authority at the full Stage A exit.
 
 A red or unclassified test blocks the next tier and merge. Contract changes return to the specification-change gate. Do not print a pass token or write a successful result file until every assertion has passed. Do not claim the full W16 Stage A exit from the W13–W14 sprint alone.
 
-See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md), the [canonical concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md), and the [complete review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). For sanitized result artifacts, actual IDs, source hashes, and a verified CI result, see the [auditable acceptance evidence package](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md).
+See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md), the [concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md), the [procedural-options test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md), and the [complete review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). For sanitized result artifacts, actual IDs, source hashes, and a verified CI result, see the [auditable acceptance evidence package](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md).
 
 ## Documentation precedence
 
 When planning documents disagree, the current handbook defines this order:
 
-1. Dual-track handbook v5.9 for staging, ownership, learning/evidence contracts, gates, and schedule.
+1. Dual-track handbook v6.0 for staging, ownership, learning/evidence contracts, gates, and schedule.
 2. Full domain roadmap for domain goals, phase baselines, and dataStore requirements.
 3. Acceptance documents and phase baselines for historical evidence.
 4. README for installation and everyday operation.
