@@ -110,7 +110,7 @@ The current host session exposes **13 tools**:
 - Phase 1 R4 remains blocked.
 - Production SuperAgent integration is only an isolated compatibility probe.
 - `memory_why`, `query_achievable`, `certify`, RL-ready export, and general generation certification are not available.
-- A passive Learning Planner, full learning bundles, general dataStore adapters, declarative-preference Planner context, and continuous self-learning remain planned. Personalized preference context is not currently injected into `planner_context`.
+- A passive Learning Planner, full learning bundles, general dataStore adapters, unified observation-driven declarative/procedural learning, proactive prompts, and continuous self-learning remain planned. No unified observation candidate, prompt, or declarative context is currently injected into `planner_context`.
 - Repo acceptance is distinct from pending administrative sign-off by subproject owners.
 
 For future work, continue to [[Roadmap]] and [[Development and acceptance|Development-and-Acceptance]].

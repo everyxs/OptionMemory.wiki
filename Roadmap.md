@@ -2,7 +2,7 @@
 
 > Everything on this page is **planned unless explicitly listed as an accepted phase baseline**. Do not infer implementation or acceptance from the presence of an API, schema, milestone, or pass token here.
 
-The authoritative target is [Dual-Track Development Handbook v5.6](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
+The authoritative target is [Dual-Track Development Handbook v5.7](https://github.com/everyxs/OptionMemory/blob/main/devNotes/Dual-Track-Dev-Handbook-Line1-Procedural-Line2-Declarative.md). The schedule is a **22-week target, not a guaranteed completion date**.
 
 ## Baseline behind the roadmap
 
@@ -81,31 +81,36 @@ Key rules:
 8. **Contradictions reduce authority.** New evidence triggers re-evaluation, revision, or revocation rather than automatic reinforcement.
 9. **Bounded templates only.** No arbitrary implementation generation, direct mnestic writes, or automatic `AGENTS.md` edits.
 
-## The planned declarative preference loop
+## The planned unified observation and learning loop
 
-Stage A also includes lightweight personalized Planner context through the existing declarative-evidence lane, integrated into PR01A/B, PR04A/B, and PR05A/B rather than a new issue or preference subsystem:
+Stage A uses one validated observation intake for declarative and procedural learning across every PR. Preferences are only one declarative-memory subtype; assertions, corrections, recurring context, and other governed facts use the same path:
 
 ```text
-Host feedback / S7 trajectory envelope
-  → source-specific mapper → FactCandidate
-  → S6 controlled ingestion + existing ν-gate
-  → ordinary facts + J/≺
-  → bounded, namespace-local planner_context
+Real observation → authority/privacy/namespace/evidence-mode validation
+→ S7 EvidenceEnvelope → deterministic source-specific classification
+→ declarative: FactCandidate → S6/ν-gate → facts + J/≺
+→ procedural: S1 candidate → full bundle → approval + independent evaluation + registration → Option/Model
 ```
 
-Only explicit durable preferences and explicitly confirmed inference may become eligible facts. Repeated corrections may annotate candidates but never auto-promote them. Observation requires opt-in and defined inspection, correction, disablement, retention, and erasure. Agent output/actions cannot confirm themselves, and influenced feedback cannot independently strengthen the same preference.
+All real observations may enter validation, but only relevant validated observations produce candidates. Authorized non-personal operational evidence may be collected passively without an additional opt-in. Personal or behavioral evidence requires opt-in and a stable `principal_id` before persistent observation or candidate storage; pre-consent processing is transient. Real, simulated, and sidecar evidence never mix silently.
 
-Preferences are non-instructional. Decision Gate, mandate, and explicit project/safety rules remain hard constraints. Preferences cannot create Options/Models, change budgets/effects/mandates, authorize execution, add tools or decision types, modify `AGENTS.md`, or suppress a required decision. No preference relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, or S8 held-out Skill evaluation is introduced.
+Classification is `declarative | procedural | mixed | unknown | insufficient`. Mixed observations produce separate components with shared source references but no shared authority. Unknown or insufficient patterns remain unmapped or return `need_more_evidence`; never invent a classification, confidence, scope, or task signature. The initial classifier is deterministic and records its version and evidence references.
 
-The Stage A specifications at **0.2.0** assign the following checks:
+Proactive prompts use existing Planner `ask`, `wait`, and `replan` decisions and host approval/event paths. Prompt IDs are deterministic over candidate ID, prompt kind, and principal ID. Prompts are bounded, idempotent, dismissable, and evidence-linked. A prompt response is new evidence or approval input only—it never grants truth, approval, execution, or certification. Personal consent must precede persistent observation; prompts cannot bypass ν-gate, registration, independent evaluation, or Decision Gate.
 
-- **PR01A/B:** PREF-ADR-01–06 and PREF-C01–07 cover authority, existing-only storage, confirmed inference, privacy, audit, compatibility, S7 round-trip, correction identity, invalid authority, self-confirmation provenance, unsafe values, evidence isolation, and unknown fields. The M0/W13 gate approves these contracts before PR04.
-- **PR04A/B:** PREF-P01–10 and PREF-D01–10 cover Planner selection, namespace/status filtering, read-only behavior, deterministic bounds, hash/stale handling, scheduler propagation, authority invariance, restart/replay, explicit mapping, opt-in/actor authority, correction lineage, partial recovery, sensitive data, and storage authority. The PR04 integration gate precedes PR05.
-- **PR05A/B:** PREF-A01–08 and PREF-E01–05 cover real OpenCode/DSH behavior, cross-session correction/isolation, instruction/mandate precedence, inference negatives, recovery, privacy/retention/erasure, lineage, original-source regression, limitations, and bilingual parity. The existing `STAGE_A_LEARNING_PASS` additionally requires all preference checks.
+Only relevant `status="in"` declarative memories enter bounded `declarative_context`; candidates and `out`, `archived`, `contested`, superseded, unrelated, or out-of-scope memories are excluded. Raw observations, sensitive claims, and cross-namespace/principal content are excluded. No observation or prompt creates an Option/Model, changes budgets/effects/mandates, adds a decision type or tool, modifies `AGENTS.md`, or authorizes execution.
 
-At W14, the experienced reviewer independently reproduces clean RocksDB and real-host scenarios and inspects actual rows/logs. Post-merge `main` verification remains mandatory. The full W16 exit revalidates preference correction, restart, retention/erasure, lineage, and remote-evidence authority after the remaining W16 work. Imported remote evidence cannot silently become native user confirmation.
+The Stage A specifications at **0.3.0** assign the following checks:
 
-See the [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), [PR04 specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr04-learning-planner.md), and [review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). These are planned tests and gates, not current passing evidence.
+- **PR01A/B:** OBS-ADR-01–08 and OBS-C01–10 cover authority, storage/gates, privacy/identity, classification, inference/prompts, read scope, audit, compatibility, operational observations, personal consent, general declarative memories, replay/correction, self-confirmation, sensitive fields, evidence isolation, and prompt contracts. The M0/W13 gate approves these contracts before dependent work.
+- **PR02A/B:** LIFE-09–13 prove prompts cannot approve/register/execute, mixed candidates cannot bypass full S1 evaluation/registration, replay/dismissal is not approval, partial mixed admission reconciles, and candidates are not presented as active memories/capabilities.
+- **PR03A/B:** DS-09–14 cover validation of all supported observations, consent/identity, non-preference declarative and mixed mappings, unknown/insufficient outcomes, deterministic replay, sensitive content, and no direct writes or combined gates.
+- **PR04A/B:** OBS-P01–12 and OBS-D01–12 cover consent, identity, prompt replay/dismissal, prompt-to-gate separation, general declarative context, namespace/principal filtering, deterministic bounds, stale hashes, scheduler state, authority invariance, mixed paths, correction lineage, partial recovery, sensitive data, and storage authority. The PR04 integration gate precedes PR05.
+- **PR05A/B:** OBS-A01–10 and OBS-E01–06 cover real OpenCode/DSH observation, personal consent and principal isolation, non-preference declarative memories, procedural and mixed paths, unknown/insufficient patterns, prompt idempotency/authority, instruction/mandate precedence, restart/replay/recovery, privacy/retention/erasure, lineage, original-source regression, limitations, and bilingual parity. The existing `STAGE_A_LEARNING_PASS` additionally requires all unified-observation checks.
+
+At W14, the experienced reviewer independently reproduces clean RocksDB and real-host scenarios and inspects actual rows/logs. Post-merge `main` verification remains mandatory. The full W16 exit revalidates observation correction, restart, retention/erasure, lineage, and remote-evidence authority after the remaining W16 work. Imported remote evidence cannot silently become native user confirmation.
+
+See the [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), [PR03 evidence adapters](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr03-evidence-adapters.md), [PR04 specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr04-learning-planner.md), and [review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). These are planned tests and gates, not current passing evidence.
 
 ## Stage B — continuous learning and semantic evidence
 

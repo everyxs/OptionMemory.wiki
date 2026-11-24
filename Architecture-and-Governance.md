@@ -129,25 +129,28 @@ Local/remote evidence → dataStore → S7 envelope   │
 
 dataStore is a semantic evidence adapter, not a second MemoryCore or Planner. Native activity does not require a dataStore round trip. External evidence retains its mode and source authority.
 
-### Planned declarative preference context
+### Planned unified observation and learning
 
-Lightweight personalization reuses the declarative-evidence lane rather than adding a preference-learning subsystem:
+The architecture uses one validated observation intake for declarative and procedural learning rather than adding a preference-learning subsystem:
 
 ```text
-Host feedback / S7 trajectory envelope
-  → source-specific mapper → FactCandidate
-  → S6 controlled ingestion + existing ν-gate
-  → ordinary facts + J/≺
-  → bounded live read through planner_context
+Real observation → authority/privacy/namespace/evidence-mode validation
+→ S7 EvidenceEnvelope → deterministic source-specific classification
+→ declarative: FactCandidate → S6/ν-gate → facts + J/≺
+→ procedural: S1 candidate → full bundle → approval + independent evaluation + registration → Option/Model
 ```
 
-Only explicit durable preferences and explicitly confirmed inference may become eligible `status="in"` facts. Unconfirmed candidates and `out`, `archived`, `contested`, superseded, unrelated, or out-of-scope facts are excluded. Observation requires opt-in, namespace isolation, inspection, correction, disablement, retention, and erasure. Agent output/actions cannot confirm themselves, and influenced feedback cannot independently strengthen the same preference.
+All real observations may enter validation, but only relevant validated observations produce candidates. Authorized non-personal operational evidence may be collected passively without an additional opt-in. Personal or behavioral evidence requires opt-in and a stable `principal_id` before persistent observation or candidate storage; pre-consent processing is transient.
 
-Preference selection uses validated `subtasks.context.namespace`; missing or ambiguous namespace produces an empty projection. Only allowlisted structured fields are injected. Raw host/S7 payloads, secrets, arbitrary personal profiles, and cross-namespace content remain outside Planner context.
+Classification is `declarative | procedural | mixed | unknown | insufficient`. Mixed observations produce separate components with shared source references but no shared authority. Unknown or insufficient patterns remain unmapped or return `need_more_evidence`; never invent a classification, confidence, scope, or task signature. The initial classifier is deterministic and records its version and evidence references.
 
-Mandate, explicit project/safety rules, and Decision Gate remain non-overridable. Preferences cannot create Options/Models, change budgets/effects/mandates, authorize execution, modify `AGENTS.md`, add tools or decision types, or suppress a required decision. The preference-context hash binds the exact injected fact/version references and policy/namespace inputs to Planner audit; stale context blocks before decision/execution side effects. It does not claim complete Planner-state reproducibility.
+Proactive prompts use existing Planner `ask`, `wait`, and `replan` decisions and host approval/event paths. Prompt IDs are deterministic over candidate ID, prompt kind, and principal ID. Prompts are bounded, idempotent, dismissable, and evidence-linked. A prompt response is new evidence or approval input only—it never grants truth, approval, execution, or certification. Personal consent must precede persistent observation; prompts cannot bypass ν-gate, registration, independent evaluation, or Decision Gate.
 
-This is a planned Stage A capability, not a current feature. No preference relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, or S8 held-out Skill evaluation is introduced.
+Only relevant `status="in"` declarative memories enter bounded `declarative_context`; candidates and `out`, `archived`, `contested`, superseded, unrelated, or out-of-scope memories are excluded. Missing or ambiguous namespace or principal identity produces no personal projection. Raw host/S7 payloads, secrets, arbitrary personal profiles, and cross-namespace/principal content remain outside Planner context.
+
+Mandate, explicit project/safety rules, and Decision Gate remain non-overridable. Observations and prompts cannot create Options/Models, change budgets/effects/mandates, authorize execution, modify `AGENTS.md`, add tools or decision types, or suppress a required decision. The declarative-context hash binds exact injected fact/version references and policy/namespace/principal inputs to Planner audit; stale context blocks before decision/execution side effects. It does not claim complete Planner-state reproducibility.
+
+This is a planned Stage A capability, not a current feature. No observation relation, schema 15, separate lifecycle, confidence model, learner, shadow profile, combined admission gate, or new host tool family is introduced.
 
 ## Security and privacy invariants
 
