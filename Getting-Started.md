@@ -40,21 +40,26 @@ Existing relations and indexes are skipped, so this command is safe to rerun. St
 
 ## 3. Remember and recall with OpenCode
 
-Run from the repository root containing `.opencode/` and `package.json`.
-
-In session A:
+Run from the repository root containing `.opencode/` and `package.json`. Start the full interactive OpenCode interface:
 
 ```bash
-opencode run --standalone --auto "Use bridge_capture to remember: this project uses pnpm for dependency management. namespace=global, source_ref=session-a, idempotency_key=project-pnpm-v1."
+opencode --standalone --auto
 ```
 
-Start a separate `opencode run` in session B, with the same directory, endpoint, and namespace:
+Type the following prompts into the OpenCode interface, not into your shell. In session A:
+
+```text
+Use bridge_capture to remember: this project uses pnpm for dependency management.
+namespace=global, source_ref=session-a, idempotency_key=project-pnpm-v1.
+```
+
+Start session B with **Ctrl+X, then N** or `/new`, keeping the same directory, endpoint, and namespace. Ask:
 
 ```text
 Which package manager does this project use? Return the corresponding memory_uri.
 ```
 
-Do not use `--continue`: a continued session does not prove cross-session recall. The saved content is injected as **non-instructional reference material**.
+Do not use `--continue` or `-c`: a continued session does not prove cross-session recall. The saved content is injected as **non-instructional reference material**.
 
 Revise the decision:
 
@@ -66,6 +71,51 @@ Use the returned document_id as supersedes and project-yarn-v1 as idempotency_ke
 A new query should return `yarn` and a new `memory_uri`. The old revision remains `superseded`; neither the original Markdown nor `AGENTS.md` is rewritten.
 
 The package-manager names are examples only. This repository itself continues to use pnpm and `pnpm-lock.yaml`.
+
+### Ways to use OptionMemory
+
+1. **Interactive OpenCode:** use natural language to capture, recall, or revise memories through `bridge_capture`, `bridge_recall`, and `bridge_revise`.
+2. **Automatic or explicit recall:** ask a question in a new session for automatic context injection, or explicitly request `bridge_recall` to control the query, namespace, history, and result limits.
+3. **One-shot terminal commands:** use `opencode run --standalone --auto "<prompt>"` for scripts and non-interactive prompts.
+4. **Through DSH:** use the same Bridge tools and MemoryCore from DSH, with shared document/revision history across hosts.
+5. **Advanced integrations:** use the structured fact and governance tools (`memory_set`, `memory_get`, `memory_query`, `memory_retract`, `propose_option`, `settle`, `revoke`), the custom Planner, or the host-neutral APIs under `src/api`.
+
+OptionMemory does not define its own hotkeys or commands such as `/remember`. These shortcuts control the OpenCode interface:
+
+- **Enter** sends a prompt; **Shift+Enter** inserts a new line.
+- **Ctrl+P** opens the command palette; typing `/` lists OpenCode slash commands.
+- **Ctrl+X, then N** or `/new` starts a new session; **Ctrl+X, then L** or `/sessions` switches sessions.
+- **Esc** interrupts the current response.
+- **Shift+Tab** cycles agents; **Ctrl+X, then A** opens the agent selector.
+- **Ctrl+Alt+K** toggles the keyboard-shortcut panel; **Ctrl+X, then Q** exits OpenCode.
+
+### Planner execution
+
+OptionMemory installs a custom primary agent named **`optionmemory-planner`**. This differs from OpenCode's built-in **`Plan`** agent, which is read-only and does not dispatch OptionMemory Options.
+
+Run `/agents` and select `optionmemory-planner`, or press **Ctrl+X, then A**. **Shift+Tab** cycles through agents.
+
+The Planner operates on an existing `plan_run_id`; switching agents does not turn an arbitrary chat request into an executable plan. The subtask, subtask event, plan run, registered Planner, bound Options, and explicit mandate/scope/budget must already exist. The repository's `scripts/phase4_opencode_acceptance.ts` contains a concrete isolated setup example.
+
+With a prepared run, ask:
+
+```text
+Inspect plan_run_id=<existing-id> using planner_context and planner_options.
+Execute the appropriate allowed Option, inspect its outcome, and then replan or stop.
+```
+
+The execution flow is:
+
+```text
+planner_context / planner_options
+→ planner_decision(execute)
+→ OptionExecutor observation/outcome
+→ planner_decision(replan / retry / ask / stop)
+```
+
+`planner_decision` also supports `decompose`, `wait`, and `ignore`. An `execute` decision dispatches a real, registered Option through `OptionExecutor`; it is not just textual planning. The Planner can use read-only `bridge_recall`, but cannot directly edit files, run shell commands, invoke subagents, capture/revise memories, or settle/revoke assets. Only permitted Options bound to the subtask can execute.
+
+See the [detailed OpenCode guide](https://github.com/everyxs/OptionMemory/blob/main/docs/opencode-memory-guide.md) for decision fields and the full contract.
 
 ## 4. Use DSH with the same MemoryCore
 
