@@ -1,6 +1,7 @@
 ### OptionMemory
 
 - [[Home|Home]]
+- [[Motivation and theory|Motivation-and-Theory]]
 - [[Getting started|Getting-Started]]
 - [[Current capabilities|Current-Capabilities]]
 - [[Architecture and governance|Architecture-and-Governance]]

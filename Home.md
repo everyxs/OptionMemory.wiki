@@ -36,6 +36,8 @@ An agent becomes genuinely useful when its memory survives more than one convers
 
 The result is a shared foundation for **declarative memory**—what the agent believes—and **procedural memory**—what the agent is permitted and able to do.
 
+> **Why build it this way?** Read [[Motivation and theory|Motivation-and-Theory]] for the Alberta Plan/STOMP lineage, the five-layer ontology, and the three pillars of capability, selection, and trust.
+
 # Stage A: the main goal
 
 > **Deliver a usable Markdown + Skills memory product with passive self-learning from ordinary real work, without requiring SuperAgent.**
@@ -217,6 +219,7 @@ W22 is reserved for hardening: longitudinal learning and revision, recovery, mig
 
 ## Explore the wiki
 
+- **Understand the motivation:** [[Motivation and theory|Motivation-and-Theory]]
 - **Start using it:** [[Getting started|Getting-Started]] → [[Current capabilities|Current-Capabilities]]
 - **Understand the boundaries:** [[Architecture and governance|Architecture-and-Governance]]
 - **Follow Stage A and Stage B:** [[Roadmap|Roadmap]]
