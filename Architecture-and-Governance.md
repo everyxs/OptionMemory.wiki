@@ -129,6 +129,8 @@ Local/remote evidence → dataStore → S7 envelope   │
 
 dataStore is a semantic evidence adapter, not a second MemoryCore or Planner. Native activity does not require a dataStore round trip. External evidence retains its mode and source authority.
 
+For the plain-language envelope/payload model and scenario-specific flows, see [[Evidence intake and observations|Evidence-Intake-and-Observations]].
+
 ### Planned unified observation and learning
 
 The architecture uses one validated observation intake for declarative and procedural learning rather than adding a preference-learning subsystem:

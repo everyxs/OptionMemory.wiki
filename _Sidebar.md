@@ -5,6 +5,8 @@
 - [[Getting started|Getting-Started]]
 - [[Current capabilities|Current-Capabilities]]
 - [[Architecture and governance|Architecture-and-Governance]]
+- [[Evidence intake and observations|Evidence-Intake-and-Observations]]
+- [[Ingestion performance and LLM budget|Ingestion-Performance-and-LLM-Budget]]
 - [[Roadmap|Roadmap]]
 - [[Development and acceptance|Development-and-Acceptance]]
 

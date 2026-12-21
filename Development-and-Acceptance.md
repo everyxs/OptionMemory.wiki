@@ -261,6 +261,8 @@ Do not advance to the next tier while the current tier is red or its failure is 
 
 Every increment must consider crash/retry/reconciliation, namespace and sensitive-path security, prompt injection, source authority, and explicit non-goals.
 
+Performance acceptance must also cover asynchronous ingestion, storage amplification, replay avoidance, queue lag, and LLM-call budgets. See [[Ingestion performance and LLM budget|Ingestion-Performance-and-LLM-Budget]].
+
 ## Baseline commands
 
 ```bash
