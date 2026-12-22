@@ -1,23 +1,26 @@
 # Adaptive toolchains for Zero2x scientific agents
 
-> **Feature 2 of the Zero2x–Haina integration plan.** This is a future Phase 1 plan after Stage A acceptance. It builds on [[Cross-platform agent memory: Zero2x Geo–Astro demo|Zero2x-Geo-Astro-Demo]]. The bounded demonstration requires no Stage B feature or global planner.
+> **Feature 2 of the Zero2x–Haina integration plan.** This is a future Phase 1 plan after Stage A acceptance. It builds on [[Cross-platform agent memory: Zero2x Geo–Astro demo|Zero2x-Geo-Astro-Demo]]. The bounded demonstration requires no Stage B feature, global planner, or separate ReAct orchestration engine.
 
 ## Objective
 
-Add a ReAct-based orchestration layer to Haina's existing tool environment so that an agent can dynamically select and combine Zero2x tools, generate parameters, handle failures, replan within explicit bounds, and save a validated toolchain for later reuse.
+Reuse the OptionMemory Planner as the authoritative control plane and DSH as the reasoning layer so that an agent can dynamically select and combine Zero2x tools, generate parameters, handle failures, replan within explicit bounds, and save a validated toolchain for later reuse.
 
 The intended outcome is a governed cycle:
 
 ```text
 Task goal + agent memory
-  → reasoning and tool selection
-  → parameterized tool invocation
-  → observation and error capture
-  → bounded replanning
-  → task-specific validation
-  → versioned toolchain reuse
-  → new evidence written back to memory
+  → DSH reasoning and candidate decisions
+  → planner_context / planner_options
+  → planner_decision
+  → Decision Gate
+  → OptionExecutor + Zero2x tool adapter
+  → observations and execution evidence
+  → the next planner context
+  → task-specific validation and versioned toolchain reuse
 ```
+
+No parallel orchestration, replanning, or execution-state architecture is introduced.
 
 ## Current state and existing resources
 
@@ -25,7 +28,22 @@ Haina and Zero2x currently operate as independent platforms with no cross-platfo
 
 The planning inventory for this proposal identifies **46 domain MCP services and 332 Skills** covering academic search, web retrieval, data parsing, astronomy, geoscience, and other scientific tasks. Implementation must enumerate the exact authorized subset rather than assume that every tool is available to every agent.
 
-Existing OptionMemory capabilities provide source, fact, revision, capability, execution, and evaluation memory. DSH provides native scientist review, controlled execution, and held-out validation.
+Existing OptionMemory capabilities provide source, fact, revision, capability, execution, and evaluation memory. Its Planner exposes `planner_context`, `planner_options`, and `planner_decision`, with structured decisions including `execute`, `decompose`, `retry`, `replan`, `ask`, and `wait`.
+
+DSH provides task reasoning, native scientist review, controlled execution, and held-out validation. Its detailed reasoning can remain transient; OptionMemory retains structured decisions and real observations rather than hidden chains of thought.
+
+## Planner and DSH responsibilities
+
+| Component | Responsibility |
+|---|---|
+| **DSH** | Understand the task, reason over current context, propose parameters, and generate the next candidate Planner decision |
+| **planner_context** | Supply the active plan run, mandate, recent decisions, and scoped evidence |
+| **planner_options** | Supply only currently eligible and reachable tool/capability implementations |
+| **planner_decision** | Submit structured execute, decompose, retry, replan, ask, or wait decisions |
+| **Decision Gate** | Enforce mandate, scope, effects, budgets, package identity, and approval before execution |
+| **OptionExecutor** | Execute the selected controlled implementation and record actual observations and outcomes |
+| **Zero2x adapter** | Translate authorized MCP services and Skills into controlled implementations and execution targets |
+| **OptionMemory** | Preserve source, decision, execution, evaluation, and toolchain-version lineage |
 
 ## Architecture
 
@@ -33,15 +51,18 @@ Existing OptionMemory capabilities provide source, fact, revision, capability, e
 User task + authorized context
   → OptionMemory recall
       current facts, corrections, affected state, prior tool runs
-  → ReAct orchestration layer
-      reason → act → observe → bounded replan
-  → Zero2x tool adapter
+  → DSH reasoning
+      candidate decisions and schema-constrained parameters
+  → planner_context / planner_options
+  → planner_decision
+  → Decision Gate
+  → OptionExecutor + Zero2x tool adapter
       MCP services, Skills, and scientific tools
-  → DSH controlled execution and validation
-  → OptionMemory execution evidence and toolchain versions
+  → observations, errors, and STOMP evidence
+  → OptionMemory and the next planner context
 ```
 
-The ReAct layer proposes tool choices and parameters. It does not grant itself authority, bypass the Decision Gate, invoke arbitrary tools directly from natural-language output, or publish a toolchain without the applicable approval and evaluation.
+The Planner controls execution and recovery. DSH supplies reasoning but receives no independent authority to invoke arbitrary tools or publish a toolchain.
 
 ## Tool and toolchain contracts
 
@@ -77,30 +98,33 @@ parent_toolchain_ref, when revised
 
 A successful execution is evidence for a candidate toolchain, not automatic authorization for later execution or release.
 
-## ReAct orchestration requirements
+## Planner-native reasoning and execution
 
-### Reason
+### Reason with DSH
 
-- Recall only authorized, current task context.
+- Recall only authorized, current task context through `planner_context` and memory reads.
 - Exclude stale, superseded, contested, or affected results from current evidence unless their historical status is shown.
 - Establish required inputs, outputs, effects, budgets, and data-location constraints before tool selection.
+- Generate candidate decisions and parameters without persisting hidden reasoning as evidence.
 
-### Act
+### Select and act through the Planner
 
-- Select only tools whose schemas, scope, availability, and declared effects are compatible.
-- Generate parameters against the tool's input schema.
+- Use `planner_options` to select only tools whose schemas, scope, availability, and declared effects are compatible.
+- Validate DSH-generated parameters against the tool's input schema before submission.
+- Represent tool steps through `decompose` and invoke them through structured `planner_decision` calls.
 - Bind every invocation to an exact tool version and idempotency key.
-- Route execution through the authorized adapter and Decision Gate.
+- Route execution through the Decision Gate, OptionExecutor, and authorized Zero2x adapter.
 
 ### Observe
 
 - Preserve inputs, outputs, errors, timestamps, external run IDs, and dataset snapshots.
 - Keep unknown values and unavailable evidence as `null` or unresolved.
 - Distinguish sidecar observations from native DSH executions.
+- Refresh the next Planner context from actual stored evidence rather than from assumed tool success.
 
-### Replan
+### Retry and replan
 
-- Use bounded retries and a maximum planning budget.
+- Use existing `retry`, `replan`, `ask`, and `wait` decisions with bounded retries and a maximum planning budget.
 - Distinguish parameter errors, unavailable tools, authorization failures, stale context, and scientific validation failures.
 - Never retry an unauthorized or side-effecting invocation blindly.
 - Return `ask`, `wait`, or a bounded failure when no eligible route remains.
@@ -110,8 +134,21 @@ A successful execution is evidence for a candidate toolchain, not automatic auth
 - Require task-specific deterministic validation and scientist review where applicable.
 - Evaluate the exact toolchain version on disjoint held-out inputs before any release claim.
 - Save the toolchain with exact versions, parent lineage, and applicable scope.
+- Map reusable decompositions into the Stage A candidate/Option/Model lifecycle rather than creating a parallel capability store.
 - Reuse only within the same or explicitly authorized scope.
 - Replaying a completed toolchain must not duplicate remote side effects.
+
+## How this retains the ReAct pattern
+
+| ReAct concept | Planner + DSH implementation |
+|---|---|
+| **Thought** | DSH reasons over `planner_context`, current memory, and eligible Options |
+| **Action** | A structured `planner_decision` passes through the Decision Gate to a controlled implementation |
+| **Observation** | OptionExecutor records actual inputs, outputs, errors, and execution evidence |
+| **Iterative adaptation** | DSH reads the updated context and submits `retry`, `replan`, `ask`, or `wait` |
+| **Multi-step reasoning** | `decompose` and subsequent Planner decisions form a versioned toolchain |
+
+The architecture therefore preserves the reason → act → observe → adapt loop without requiring a separate ReAct engine.
 
 ## Inputs and outputs
 
@@ -125,7 +162,7 @@ A successful execution is evidence for a candidate toolchain, not automatic auth
 **Outputs:**
 
 - A task-specific toolchain and execution result.
-- Tool selections, parameters, versions, and observations.
+- Planner decisions, tool selections, parameters, versions, and observations.
 - Bounded error-handling and replanning history.
 - A validated toolchain candidate or released version when all applicable gates complete.
 - New source-linked evidence written back to OptionMemory.
@@ -135,10 +172,11 @@ A successful execution is evidence for a candidate toolchain, not automatic auth
 | Component | Reuse decision |
 |---|---|
 | Zero2x scientific tools and Skills | Reuse through a normalized adapter, subject to actual authorization |
-| OptionMemory recall and evidence lineage | Reuse as the memory and governance foundation |
-| DSH review, OptionExecutor, and native evaluation | Reuse for controlled execution and validation |
+| OptionMemory Planner and evidence lineage | Reuse as the control plane and governance foundation |
+| DSH reasoning, review, OptionExecutor, and native evaluation | Reuse for candidate decisions, controlled execution, and validation |
 | Zero2x tool adapter and normalized descriptors | Develop in Phase 1 |
-| ReAct orchestration and bounded replanning | Develop in Phase 1 |
+| Planner `decompose` to Zero2x step mapping | Develop in Phase 1 |
+| Failure classification and bounded-replan policies | Develop in Phase 1 using existing Planner decisions |
 | Toolchain version and evaluation mapping | Adapt the Stage A candidate/Option/Model lifecycle |
 | Generic MCP client | Develop or adopt a reviewed implementation; the current OptionMemory/DSH codebase has no generic MCP client |
 | Domain-specific result and replay views | Develop for the demonstration |
@@ -153,11 +191,11 @@ Use the same geological literature and astronomical observation scenario as the 
 
 ### Demonstration steps
 
-1. Recall current literature facts, correction history, and affected relationships from OptionMemory.
-2. Select an authorized chain such as academic search → data parsing → geoscience analysis → astronomical spectral analysis.
-3. Generate schema-valid parameters and execute through the Zero2x adapter.
-4. Inject one controlled tool failure and demonstrate parameter correction or an eligible replacement tool.
-5. Record every observation and bounded replanning decision.
+1. Recall current literature facts, correction history, and affected relationships through OptionMemory and `planner_context`.
+2. Let DSH propose a chain such as academic search → data parsing → geoscience analysis → astronomical spectral analysis using eligible `planner_options`.
+3. Submit schema-valid parameters and structured decisions through `planner_decision`, then execute through the Decision Gate and Zero2x adapter.
+4. Inject one controlled tool failure and demonstrate parameter correction or an eligible replacement through existing `retry` or `replan` decisions.
+5. Record every observation and bounded Planner decision.
 6. Complete scientist review and deterministic held-out validation in DSH.
 7. Save the validated toolchain with exact versions and source/evaluation lineage.
 8. Reuse it on a compatible task and show that replay creates no duplicate side effects.
@@ -167,24 +205,25 @@ The demonstration must not claim autonomous scientific discovery, unrestricted t
 ## Delivery sequence
 
 1. **Inventory and adapter:** enumerate authorized tools, normalize descriptors, and implement authenticated invocation.
-2. **Memory-driven ReAct:** add context recall, dynamic selection, parameter generation, observation capture, and bounded replanning.
-3. **Governed reuse:** add toolchain candidates, exact versions, validation, approval, and held-out evaluation.
-4. **Demonstration and acceptance:** run the Geo–Astro scenario, failure injection, replay, restart, and performance measurements.
+2. **Planner-native reasoning loop:** connect DSH reasoning to `planner_context`, `planner_options`, and `planner_decision`, including parameter validation and observation refresh.
+3. **Decomposition and bounded recovery:** map Planner decompositions to Zero2x steps and add failure classification and bounded retry/replan policies.
+4. **Governed reuse:** add toolchain candidates, exact versions, validation, approval, and held-out evaluation.
+5. **Demonstration and acceptance:** run the Geo–Astro scenario, failure injection, replay, restart, and performance measurements.
 
 ## Acceptance criteria
 
 The feature demonstration passes only when:
 
-1. Tool selection is based on authorized task and memory context.
-2. Every invocation records exact tool versions, parameters, and observations.
+1. Tool selection is based on authorized task and memory context and eligible `planner_options`.
+2. Every invocation records exact tool versions, parameters, Planner decisions, and observations.
 3. Unauthorized tools, data, effects, and budgets are blocked.
-4. Failures trigger bounded and explainable replanning rather than unlimited retries.
-5. Natural-language output cannot bypass the Decision Gate or invoke tools directly.
+4. Failures use bounded and explainable `retry` or `replan` decisions rather than unlimited retries.
+5. DSH or natural-language output cannot bypass the Decision Gate or invoke tools directly.
 6. A toolchain is saved for reuse only after the required review and validation.
 7. Held-out evaluation uses the exact toolchain version and disjoint inputs.
-8. Replay and restart create no duplicate tools runs, assets, or side effects.
+8. Replay and restart create no duplicate tool runs, assets, or side effects.
 9. Unknown values and unavailable evidence remain unresolved.
-10. LLM calls are measured separately for planning, remote models, and native evaluation.
+10. LLM calls are measured separately for DSH reasoning, remote models, and native evaluation.
 
 ## Later Stage B extension
 

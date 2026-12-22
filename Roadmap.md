@@ -162,7 +162,7 @@ See the [Stage A specification index](https://github.com/everyxs/OptionMemory/bl
 
 ## Post-Stage-A ecosystem demonstration
 
-The [[cross-platform agent memory plan|Zero2x-Geo-Astro-Demo]] is a future one-month demonstration connecting GeoGPT geological literature with OneAstronomy spectral observations through OptionMemory and DSH. The [[adaptive toolchain plan|Zero2x-Adaptive-Toolchains]] builds on that memory foundation with bounded ReAct orchestration and validated toolchain reuse. Their scoped cores require no Stage B feature; continuous handoffs, stable team identity, and broader memory scopes belong to the later production-federation extension.
+The [[cross-platform agent memory plan|Zero2x-Geo-Astro-Demo]] is a future one-month demonstration connecting GeoGPT geological literature with OneAstronomy spectral observations through OptionMemory and DSH. The [[adaptive toolchain plan|Zero2x-Adaptive-Toolchains]] builds on that memory foundation with OptionMemory Planner as the control plane, DSH reasoning, bounded retry/replan decisions, and validated toolchain reuse. Their scoped cores require no Stage B feature; continuous handoffs, stable team identity, and broader memory scopes belong to the later production-federation extension.
 
 ## Stage B — continuous learning and semantic evidence
 
