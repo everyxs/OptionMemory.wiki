@@ -160,6 +160,10 @@ At W14, the experienced reviewer independently reproduces clean RocksDB and real
 
 See the [Stage A specification index](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/README.md), [concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md), [procedural-options test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md), [PR03 evidence adapters](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr03-evidence-adapters.md), [PR04 specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr04-learning-planner.md), and [review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). These are planned tests and gates, not current passing evidence.
 
+## Post-Stage-A ecosystem demonstration
+
+The [[Zero2x Geo–Astro federation demo|Zero2x-Geo-Astro-Demo]] is a future one-month demonstration plan connecting GeoGPT geological literature with OneAstronomy spectral observations through OptionMemory and DSH. Its export-based core requires no Stage B feature; continuous handoffs, stable team identity, and broader memory scopes belong to the later production-federation extension.
+
 ## Stage B — continuous learning and semantic evidence
 
 **Target: W17–W21.** See the [Stage B milestone](https://github.com/everyxs/OptionMemory/milestone/3).

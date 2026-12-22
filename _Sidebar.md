@@ -10,6 +10,10 @@
 - [[Roadmap|Roadmap]]
 - [[Development and acceptance|Development-and-Acceptance]]
 
+### Ecosystem plans
+
+- [[Zero2x Geo–Astro demo|Zero2x-Geo-Astro-Demo]]
+
 ### Repository
 
 - [README](https://github.com/everyxs/OptionMemory/blob/main/README.md)
