@@ -1,6 +1,6 @@
-# Zero2x Geo–Astro federation demo
+# Cross-platform agent memory: Zero2x Geo–Astro demo
 
-> **Status:** future demonstration plan after Stage A acceptance. The core demo requires no Stage B feature. Stage B becomes relevant for a later production federation with stable team identity, continuous cross-host plan runs, leases, handoffs, and broader memory scopes.
+> **Feature 1 of the Zero2x–Haina integration plan.** This is a future demonstration plan after Stage A acceptance. The core demo requires no Stage B feature. Stage B becomes relevant for a later production federation with stable team identity, continuous cross-host plan runs, leases, handoffs, and broader memory scopes.
 
 ## Objective
 
@@ -9,6 +9,21 @@ Demonstrate how GeoGPT geological literature and OneAstronomy spectral observati
 > Can an astronomical spectral observation be compared with impact-related mineral evidence extracted from GeoGPT literature, while preserving exact provenance and re-evaluating the comparison when the literature interpretation changes?
 
 The demo shows evidence linkage, review, correction, dependency handling, and independent validation. It does not claim to discover an asteroid's origin, certify its composition, or release a learned capability without the applicable Stage A lifecycle evidence.
+
+## Feature plan
+
+| Planning field | Proposed plan |
+|---|---|
+| **Capability** | Zero2x-compatible cross-platform agent memory and a working Geo–Astro demonstration on Haina. |
+| **Current state** | Haina and Zero2x are independent platforms with no cross-platform memory or invocation mechanism. |
+| **Existing tools** | GeoGPT My Library, Reader, and Custom Extractor; OneAstronomy, Agent Builder, a custom spectral-analysis agent, and MCP tools; OptionMemory and DSH. |
+| **Current interfaces** | Phase 1 uses read-only JSON/CSV exports and OptionMemory service APIs. Later phases may add authorized HTTP, OpenAI-compatible, or StreamableHTTP/SSE MCP interfaces where available. The adapter must not write mnestic directly. |
+| **Inputs** | Geological literature and versions, mineral assemblages, absorption bands, source locations, spectra, dataset snapshots, extractor/agent/tool versions, and review/correction events. |
+| **Outputs** | Source and revision chains, current facts, explicit Geo–Astro candidate relationships, affected/re-evaluation states, domain-specific GeoGPT and OneAstronomy views, and derived datasets. |
+| **Reuse assessment** | Phase 1 adaptation. Reuse GeoGPT extraction, OptionMemory storage/revision, DSH review/controlled execution, and RocksDB persistence. Develop the Zero2x export ingestor, Geo–Astro mappings, spectral validator, and domain views. |
+| **Functional demonstration** | Invoke Zero2x agents from Haina, import their evidence, complete scientist review and correction in DSH, mark dependent spectral comparisons as affected, and export geological and astronomical views. |
+
+The related [[adaptive toolchain plan|Zero2x-Adaptive-Toolchains]] builds on this memory foundation.
 
 ## Stage boundary
 

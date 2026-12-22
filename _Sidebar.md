@@ -12,7 +12,8 @@
 
 ### Ecosystem plans
 
-- [[Zero2x Geo–Astro demo|Zero2x-Geo-Astro-Demo]]
+- [[Cross-platform agent memory (Geo–Astro)|Zero2x-Geo-Astro-Demo]]
+- [[Adaptive toolchains|Zero2x-Adaptive-Toolchains]]
 
 ### Repository
 
