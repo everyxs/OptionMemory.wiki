@@ -337,6 +337,27 @@ A red or unclassified test blocks the next tier and merge. Contract changes retu
 
 See [PR05 acceptance specification](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/pr05-acceptance.md), the [concrete-learning test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/concrete-learning-tests.md), the [procedural-options test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md), and the [complete review checkpoints](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/review.md). For sanitized result artifacts, actual IDs, source hashes, and a verified CI result, see the [auditable acceptance evidence package](https://github.com/everyxs/OptionMemory/blob/main/docs/acceptance-evidence/README.md).
 
+## Option flow and W16 acceptance (0.7.0)
+
+After #7 and #8 merge, #9 and #10 may proceed in parallel under their established file/section ownership. [#21 PR05C](https://github.com/everyxs/OptionMemory/issues/21) depends on both and owns Markdown-lineage completion, the generic remote read-only connector, and W16 final revalidation. PR02A/B (#3/#4) retain their existing scope.
+
+The canonical FLOW-01–08 suite in [procedural-options-tests.md](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md) covers:
+
+1. Immutable implementation-backed Option flow packages with complete child bundle/version bindings and no Chain asset, Planner candidate field, third fulfillment kind, or plan-template activation.
+2. OptionExecutor `waiting_children → resume → complete`, nested STOMP runs, and no root success before required children finish.
+3. Independent child Planner bindings at runtime with Planner/version/context/decision/outcome evidence outside the learned bundle.
+4. Bounded schema-valid argument correction with retry counts derived from persisted history.
+5. Authorized complete-child-bundle replacement for unavailable tools and no automatic retry for permission denial.
+6. Fixed failure branches with zero LLM calls and task-Planner recovery for unscripted failures.
+7. Independent parent/child Model verdicts and exact-parent-flow native gamma/delta evaluation.
+8. Cancellation, crash, restart, and replay without duplicate child runs, side effects, candidates, evaluations, verdicts, or releases.
+
+The W15 acceptance result additionally requires `option_flow_execution`, `option_flow_pending_resume`, `nested_stomp_decision_gates`, `bounded_flow_error_recovery`, `independent_parent_child_verdicts`, `dynamic_planner_execution_evidence`, `fixed_flow_zero_llm`, and `flow_replay_idempotency`. Record actual flow hashes, parent/child events, Planner decisions, and evaluation IDs.
+
+The W16 result adds `markdown_lineage_complete`, `remote_read_only_evidence`, `remote_sidecar_authority_preserved`, `option_flow_recovery_revalidated`, `dynamic_planner_evidence_revalidated`, and `stage_a_w16_revalidation`. Remote evidence remains read-only and sidecar-scoped and cannot silently become native user confirmation or native real execution.
+
+These are planned checks, not current passing evidence. Use the existing learning acceptance script and result schema rather than adding another framework or pass token.
+
 ## Documentation precedence
 
 When planning documents disagree, the current handbook defines this order:

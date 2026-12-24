@@ -34,7 +34,7 @@ The core demo uses:
 - OptionMemory source, fact, revision, and execution lineage.
 - DSH for scientist review, correction, controlled implementation, and native held-out validation.
 - One explicit correction-sensitive dependency chain rather than generalized autonomous propagation.
-- A single demonstration `plan_run`, with DSH coordinating the workflow.
+- One parent demonstration `plan_run`, with complete child STOMP runs when a composite Option flow is used, and DSH coordinating the workflow.
 
 No global planner, continuous Stage B handoff, production team identity, or deep modification of existing Zero2x agents is required.
 

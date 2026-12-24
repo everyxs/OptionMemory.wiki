@@ -41,9 +41,10 @@ DSH provides task reasoning, native scientist review, controlled execution, and 
 | **planner_options** | Supply only currently eligible and reachable tool/capability implementations |
 | **planner_decision** | Submit structured execute, decompose, retry, replan, ask, or wait decisions |
 | **Decision Gate** | Enforce mandate, scope, effects, budgets, package identity, and approval before execution |
-| **OptionExecutor** | Execute the selected controlled implementation and record actual observations and outcomes |
+| **OptionExecutor** | Execute atomic implementations and Option-owned flows, including `waiting_children → resume → complete`, and record actual observations and outcomes |
+| **Scheduler** | Provide generic inbox/outbox, leases, timers, decision dispatch, outcome feedback, and resume triggers without interpreting flows or selecting tools |
 | **Zero2x adapter** | Translate authorized MCP services and Skills into controlled implementations and execution targets |
-| **OptionMemory** | Preserve source, decision, execution, evaluation, and toolchain-version lineage |
+| **OptionMemory** | Preserve source, decision, execution, evaluation, and Option-flow-version lineage |
 
 ## Architecture
 
@@ -81,22 +82,23 @@ implementation/package reference
 
 Credentials stay in host secret storage and never enter prompts, evidence payloads, or logs.
 
-### Toolchain record
+### Reusable toolchain = immutable Option flow package
 
-Each proposed toolchain records:
+A reusable toolchain is an implementation-backed Option with an immutable flow package, not a separate Chain asset or parallel capability store. Each candidate records:
 
 ```text
-toolchain_id + version
+option_id + version + package_ref + package_hash
 task_signature + namespace + principal
-ordered and conditional tool steps
-exact tool versions and parameter schemas
+complete child subtask + Option + Model bundle references and exact versions
+ordered steps and one bounded conditional branch
+schema-checked parameter bindings
 mandate + effects + budgets
 source observations and execution references
 validation status + evaluation episodes
-parent_toolchain_ref, when revised
+parent Option/version lineage, when revised
 ```
 
-A successful execution is evidence for a candidate toolchain, not automatic authorization for later execution or release.
+Dynamic Planner decisions are execution evidence rather than candidate components or a second task-specific flow store. OptionExecutor owns flow interpretation and `waiting_children → resume → complete`; Scheduler only provides generic persistence, dispatch, outcome feedback, and resume triggers. A successful execution is evidence for a candidate flow Option, not automatic authorization for later execution or release.
 
 ## Planner-native reasoning and execution
 
@@ -132,11 +134,11 @@ A successful execution is evidence for a candidate toolchain, not automatic auth
 ### Validate and reuse
 
 - Require task-specific deterministic validation and scientist review where applicable.
-- Evaluate the exact toolchain version on disjoint held-out inputs before any release claim.
-- Save the toolchain with exact versions, parent lineage, and applicable scope.
-- Map reusable decompositions into the Stage A candidate/Option/Model lifecycle rather than creating a parallel capability store.
+- Evaluate the exact Option flow package version on disjoint held-out inputs before any release claim.
+- Save the flow Option with exact child bundle versions, package hash, parent lineage, and applicable scope.
+- Map reusable decompositions into the Stage A candidate/Option/Model lifecycle through the existing registration gate rather than creating a parallel capability store.
 - Reuse only within the same or explicitly authorized scope.
-- Replaying a completed toolchain must not duplicate remote side effects.
+- Replaying a completed flow Option must not duplicate remote side effects, and the root Option cannot succeed while required children remain pending.
 
 ## How this retains the ReAct pattern
 

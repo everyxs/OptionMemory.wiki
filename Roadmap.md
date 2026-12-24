@@ -33,13 +33,15 @@ The [W13–W14 milestone](https://github.com/everyxs/OptionMemory/milestone/1) c
 | PR04 | [#7 Passive Learning Planner and Model transition](https://github.com/everyxs/OptionMemory/issues/7) | [#8 Learning and held-out evidence packages](https://github.com/everyxs/OptionMemory/issues/8) |
 | PR05 | [#9 Lifecycle/learning acceptance and recovery](https://github.com/everyxs/OptionMemory/issues/9) | [#10 Evidence/source regression documentation](https://github.com/everyxs/OptionMemory/issues/10) |
 
-PR01A/B are the independent entry packages. Later packages have explicit dependencies in their issue bodies. Use the [Delivery Project](https://github.com/users/everyxs/projects/2) for live status rather than treating the roadmap as a progress report.
+PR01A/B are the independent entry packages. Later packages have explicit dependencies in their issue bodies. After #7 and #8 merge, #9 and #10 may proceed in parallel under their existing section ownership. Use the [Delivery Project](https://github.com/users/everyxs/projects/2) for live status rather than treating the roadmap as a progress report.
 
 This sprint targets a **W15 release-candidate demonstration**, not the complete W16 exit.
 
 ### W15–W16: complete Stage A
 
-The [W15–W16 milestone](https://github.com/everyxs/OptionMemory/milestone/2) adds the remaining Markdown lineage work, one read-only remote snapshot or HTTP evidence connector, and full Stage A revalidation.
+The [W15–W16 milestone](https://github.com/everyxs/OptionMemory/milestone/2) adds the remaining Markdown lineage work, one read-only remote snapshot or HTTP evidence connector, and full Stage A revalidation. [#21 PR05C](https://github.com/everyxs/OptionMemory/issues/21) tracks this joint final exit after #9 and #10 close.
+
+The 0.7.0 simplified composite-flow increment keeps `subtask + Option + Model` candidates and Schema 14 unchanged. Reusable flows are immutable implementation-backed Option packages; dynamic Planners remain runtime services and execution evidence; OptionExecutor owns flow semantics and pending/resume; Scheduler only provides generic persistence/dispatch/recovery infrastructure. PR02A/B (#3/#4) retain their existing scope. See [ADR §9A](https://github.com/everyxs/OptionMemory/blob/main/docs/lifecycle-learning-adr.md) and the FLOW-01–08 scenarios in the [procedural-options test plan](https://github.com/everyxs/OptionMemory/blob/main/devNotes/stage-a/procedural-options-tests.md).
 
 Required full-exit outcomes include:
 
@@ -251,4 +253,4 @@ If required work misses W21, **move sign-off**. Do not relabel unfinished featur
 
 ## Explicit non-goals
 
-No forced seed workflow, auto-registration, auto-publish, arbitrary implementation generation, automatic `AGENTS.md` edits, outcome-as-fact conversion, direct dataStore-to-mnestic writes, or unlimited-retention assumption. Stage A does not claim certification, production SuperAgent, RL training, general multilingual semantic recall, compositional DAGs, or a full-type NativeAdapter.
+No forced seed workflow, auto-registration, auto-publish, arbitrary implementation generation, automatic `AGENTS.md` edits, outcome-as-fact conversion, direct dataStore-to-mnestic writes, or unlimited-retention assumption. Stage A does not claim certification, production SuperAgent, RL training, general multilingual semantic recall, general compositional DAGs, or a full-type NativeAdapter.

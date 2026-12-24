@@ -146,6 +146,19 @@ A StepTrigger marks a concrete execution moment worth examining. It does not exe
 
 Run completion or stopping alone is not a trigger because it establishes neither success nor failure.
 
+## Option flow and dynamic Planner evidence (0.7.0)
+
+S7 and S8 preserve composition evidence without adding a Chain asset, Planner candidate component, separate toolchain store, or new relation.
+
+- Reusable fixed flows are immutable implementation-backed Option packages. They reference complete child `subtask + Option + Model` bundles and exact versions, ordered steps, a bounded branch, schema-checked bindings, effects/budgets, and package hashes.
+- Run-specific dynamic plans remain in Planner/plan-run events. Planner ID, instructions/inference versions, context/options hashes, decisions, and outcomes are execution evidence, not candidate components.
+- Mappings preserve Option flow refs/hashes, child bundle/version refs, parent/child STOMP runs, normalized errors, parameter mappings, branches, retries, and recovery references. Missing bindings remain `unknown`/`null`.
+- OptionExecutor uses `waiting_children → resume → complete`; waiting is not success. Scheduler only supplies generic persistence, dispatch, feedback, and resume triggers.
+- Parent and child Models have independent verdicts. Child success cannot independently confirm the parent composition, which requires its own expected-effect evaluation on disjoint native episodes.
+- Flow/package/child/Model material changes require a new Option version or scoped reevaluation. Dynamic Planner changes are evaluation-environment changes and do not automatically create Option versions.
+
+Fixed deterministic flows make zero LLM calls. Dynamic Planner inference is measured separately from connectors, validators, fixed flows, and native evaluation. Internal recovery lineage does not activate the public Stage B S5 export.
+
 ## Delegated authority
 
 Authority references connect a requested transition to verifiable host evidence and, for `policy_auto`, an operator-authorized standing policy.

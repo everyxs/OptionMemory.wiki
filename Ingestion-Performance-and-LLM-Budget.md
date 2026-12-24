@@ -93,6 +93,8 @@ Expected model usage:
 | Duplicate replay | No new extraction call |
 | Deterministic unknown/insufficient result | None |
 | Fixed-rule propagation and structural filtering | None |
+| Fixed Option flow execution, including deterministic branches and resume | None |
+| Dynamic task-Planner selection, decomposition, or unscripted recovery | Host inference may be required; measured separately from fixed flow |
 | Optional policy extraction or merge proposal | Bounded |
 | NL Option fulfillment | Host inference required |
 | Agent-based native evaluation | Model calls may be required |
@@ -106,6 +108,8 @@ Record:
 - Calls avoided by replay detection.
 - Calls used for optional extraction and merging.
 - Calls used for NL fulfillment and native evaluation.
+- Fixed-flow executions and resumes, whose LLM-call count must remain zero.
+- Dynamic Planner calls by selection, decomposition, and unscripted recovery, kept separate from fixed-flow and ingestion measurements.
 - Unknown/insufficient rates, ensuring lower cost does not hide lost mapping coverage.
 
 Lower ingestion LLM usage does not establish lower total agent-model usage. Native evaluation and NL execution remain separate budget categories.

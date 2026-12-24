@@ -199,6 +199,19 @@ Why-provenance links source executions, candidate/policy/predicate versions, aud
 
 `devNotes/stage-a/procedural-options-tests.md` defines the unified POL, STEP, RET, MERGE, DELAY, HORN, WHY, AUDIT, PROP, and GATE-NL scenarios. These are planned contracts, not current capabilities.
 
+### Composite Option flows and runtime roles (0.7.0)
+
+Stage A composite execution keeps the existing `subtask + Option + Model` learned bundle and Schema 14. It does not add a Chain asset, Planner candidate component, separate toolchain store, or second execution architecture.
+
+- **Reusable flow:** an immutable implementation-backed Option package containing complete child bundle references and exact versions, ordered steps, a bounded conditional branch, schema-checked argument bindings, effects/budgets, and package hashes. General DAGs, unbounded recursion, arbitrary Planner generation, and plan-template activation remain outside Stage A.
+- **OptionExecutor:** the only owner of Option implementation semantics, including flow interpretation and `waiting_children → resume → complete`. The root Option cannot succeed before required child runs complete. Fixed failure branches execute deterministically; unscripted recovery returns to the task Planner.
+- **Nested STOMP:** every child run has its own subtask, Option, Model, mandate, Planner decision, and Option/Model events. A child may use an independent Planner at runtime. Parent and child Models produce independent verdicts; child success does not independently validate the parent.
+- **Dynamic Planner:** a runtime control-plane service outside the learned bundle. Planner ID, instructions/inference versions, actual host/model information, context/options hashes, decisions, and outcomes are execution evidence. Planner-only changes are evaluation-environment changes, not automatic Option versions.
+- **Scheduler:** shared infrastructure for inbox/outbox, leases, timers, decision dispatch, outcome feedback, and generic resume triggers. It does not parse flow, select tools, choose recovery, determine success, or enter the Option package hash.
+- **Recovery:** `invalid_arguments` permits bounded schema-valid correction, `tool_unavailable` may select another authorized complete child bundle, and `permission_denied` never retries automatically. Retry counts derive from persisted history.
+
+Internal lineage needed for flow recovery and S8 evaluation is not activation of the public Stage B S5 `memory_why`/decision-chain export. See [ADR §9A](https://github.com/everyxs/OptionMemory/blob/main/docs/lifecycle-learning-adr.md) and [issue #21](https://github.com/everyxs/OptionMemory/issues/21) for the W16 revalidation contract. These are planned capabilities, not current acceptance claims.
+
 ### Stage B personalization follow-ups
 
 These future capabilities extend the unified observation lane rather than creating a separate personalization subsystem. Delivery order is **stable individual identity → explicit profile scopes → broader structured memory**. W22 remains hardening only.

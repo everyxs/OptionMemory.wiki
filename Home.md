@@ -102,6 +102,8 @@ The Learning Planner starts with ordinary use and requires no forced seed task. 
 
 Implementation-backed Options use controlled code or tool fulfillment. Natural-language Options use controlled host inference within a concrete trajectory scope. Their text cannot invoke tools directly; downstream actions require their own authorized decisions.
 
+A reusable fixed flow is also an immutable implementation-backed Option package, containing complete child bundle versions, ordered steps, a bounded branch, schema-checked bindings, and a package hash. Dynamic Planners remain outside the learned bundle: their versions, inputs, decisions, and outcomes are execution evidence. OptionExecutor owns flow execution and `waiting_children → resume → complete`; Scheduler only provides generic persistence, dispatch, feedback, and resume triggers. No Chain asset or second orchestration engine is added.
+
 ### 4. Evidence that can disagree with the learner
 
 A candidate does not grade its own homework. Stage A separates learning evidence from held-out evaluation and records expected versus actual world-state transitions where applicable.
